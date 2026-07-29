@@ -1,25 +1,34 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Heart, Check, Shield, ReceiptText, Sparkles } from "lucide-react";
+import {
+  Heart,
+  Check,
+  ShieldCheck,
+  ReceiptText,
+  Landmark,
+  Mail,
+  MapPin,
+} from "lucide-react";
 import { PageHero } from "@/components/Breadcrumb";
 import { originalImages } from "@/lib/original-images";
+import { complianceCards, siteProfile } from "@/lib/site-profile";
 
 const createFileRoute = (_path: string) => (config: unknown) => config;
 
 export const Route = createFileRoute("/donate")({
   head: () => ({
     meta: [
-      { title: "Donate — Dr. A.G.S.S.T Trust" },
+      { title: "Donate - Dr. A.G.S.S.T Trust" },
       {
         name: "description",
         content:
-          "Support our work — choose a ₹99 monthly subscription or a one-time gift. 80G tax exemption.",
+          "Support Sevakund through direct bank transfer using the official account details from the trust profile.",
       },
       { property: "og:title", content: "Donate to Dr. A.G.S.S.T Trust" },
       {
         property: "og:description",
-        content: "Your gift transforms lives across Maharashtra. 80G certified.",
+        content: "Official bank details and 80G, 12A, NGO Darpan, and CSR information.",
       },
       { property: "og:url", content: "/donate" },
     ],
@@ -28,13 +37,8 @@ export const Route = createFileRoute("/donate")({
   component: DonatePage,
 });
 
-type Mode = "monthly" | "onetime";
-
 export default function DonatePage() {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<Mode>("monthly");
-  const [amount, setAmount] = useState<number>(99);
-  const [customAmount, setCustomAmount] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -42,24 +46,13 @@ export default function DonatePage() {
     email: "",
     pan: "",
     address: "",
+    amount: "",
+    reference: "",
   });
 
-  const presets = [99, 501, 1001, 5001];
-
-  /**
-   * FUTURE Razorpay Integration
-   * Backend-ready API placeholders:
-   *  - POST /api/create-subscription  (monthly autopay)
-   *  - POST /api/create-order         (one-time)
-   *  - POST /api/verify-payment       (signature verification)
-   *  - POST /api/donation-success     (receipt + email trigger)
-   * For now this is a UI-only mock that simulates a success state.
-   */
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const finalAmount = mode === "monthly" ? 99 : customAmount ? Number(customAmount) : amount;
-    // TODO(razorpay): replace with createSubscription / createOrder call
-    console.info("[donation:mock]", { mode, amount: finalAmount, ...form });
+    console.info("[donation:intimation:mock]", form);
     setSubmitted(true);
     setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50);
   }
@@ -67,8 +60,8 @@ export default function DonatePage() {
   return (
     <>
       <PageHero
-        title={t("donate.title")}
-        subtitle={t("donate.subtitle")}
+        title="Make a Donation"
+        subtitle="Support Sevakund through direct bank transfer and share your donor details for receipt support. The trust profile shows 80G and 12A approvals dated 24 February 2024."
         breadcrumb={t("nav.donate")}
         image={originalImages.donate}
       />
@@ -84,175 +77,196 @@ export default function DonatePage() {
               <div className="h-16 w-16 mx-auto rounded-full gradient-accent grid place-items-center shadow-glow-orange">
                 <Check className="h-8 w-8 text-accent-foreground" />
               </div>
-              <h2 className="mt-6 font-display text-3xl md:text-4xl font-bold">Thank you 🙏</h2>
-              <p className="mt-3 text-muted-foreground max-w-xl mx-auto">{t("donate.success")}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{t("donate.receipt")}</p>
+              <h2 className="mt-6 font-display text-3xl md:text-4xl font-bold">Thank you</h2>
+              <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
+                Your donor details have been noted in this website demo. Please share your bank
+                transfer reference directly with the trust team at {siteProfile.email} or{" "}
+                {siteProfile.primaryPhone} to help them issue the receipt smoothly.
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                80G approval: AAETD6438KF20241. 12A registration: AAETD6438KE20231.
+              </p>
               <button
                 onClick={() => {
                   setSubmitted(false);
-                  setForm({ name: "", mobile: "", email: "", pan: "", address: "" });
+                  setForm({
+                    name: "",
+                    mobile: "",
+                    email: "",
+                    pan: "",
+                    address: "",
+                    amount: "",
+                    reference: "",
+                  });
                 }}
                 className="mt-8 inline-flex rounded-full gradient-primary text-primary-foreground px-6 py-3 font-bold"
               >
-                Make another donation
+                Share more details
               </button>
             </motion.div>
           ) : (
             <div className="grid lg:grid-cols-5 gap-8">
-              {/* Options */}
               <div className="lg:col-span-2 space-y-5">
-                <button
-                  onClick={() => setMode("monthly")}
-                  className={`w-full text-left rounded-3xl p-6 border-2 transition relative overflow-hidden ${mode === "monthly" ? "border-accent shadow-glow-orange bg-card" : "border-border bg-card hover:border-accent/50"}`}
-                >
-                  <div className="absolute top-4 right-4 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest gradient-accent text-accent-foreground rounded-full px-2.5 py-1">
-                    <Sparkles className="h-3 w-3" /> {t("donate.monthlyBadge")}
+                <div className="rounded-3xl p-6 bg-card border border-border shadow-soft">
+                  <div className="flex items-center gap-2 text-accent">
+                    <Landmark className="h-5 w-5" />
+                    <h2 className="font-display text-2xl font-bold text-foreground">
+                      Official Bank Details
+                    </h2>
                   </div>
-                  <div className="text-xs uppercase tracking-widest text-accent font-bold">
-                    Subscription
-                  </div>
-                  <div className="mt-2 flex items-baseline gap-1">
-                    <span className="font-display text-5xl font-bold">₹99</span>
-                    <span className="text-muted-foreground font-semibold">/ month</span>
-                  </div>
-                  <p className="mt-2 font-bold">{t("donate.monthlyTitle")}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{t("donate.monthlyBody")}</p>
-                </button>
-
-                <button
-                  onClick={() => setMode("onetime")}
-                  className={`w-full text-left rounded-3xl p-6 border-2 transition ${mode === "onetime" ? "border-primary shadow-glow-blue bg-card" : "border-border bg-card hover:border-primary/50"}`}
-                >
-                  <div className="text-xs uppercase tracking-widest text-primary font-bold">
-                    One-time gift
-                  </div>
-                  <div className="mt-2 font-display text-3xl font-bold">
-                    {t("donate.oneTimeTitle")}
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">{t("donate.oneTimeBody")}</p>
-                  {mode === "onetime" && (
-                    <div className="mt-5 space-y-3">
-                      <div className="flex flex-wrap gap-2">
-                        {presets.map((p) => (
-                          <button
-                            type="button"
-                            key={p}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setAmount(p);
-                              setCustomAmount("");
-                            }}
-                            className={`px-4 py-2 rounded-full text-sm font-bold border-2 transition ${amount === p && !customAmount ? "gradient-primary text-primary-foreground border-transparent" : "border-border hover:border-primary"}`}
-                          >
-                            ₹{p.toLocaleString("en-IN")}
-                          </button>
-                        ))}
+                  <div className="mt-5 space-y-4 text-sm">
+                    {[
+                      ["Account name", siteProfile.bankDetails.accountName],
+                      ["Account number", siteProfile.bankDetails.accountNumber],
+                      ["IFSC code", siteProfile.bankDetails.ifscCode],
+                      ["Bank name", siteProfile.bankDetails.bankName],
+                      ["Branch", siteProfile.bankDetails.branchName],
+                      ["Branch address", siteProfile.bankDetails.branchAddress],
+                    ].map(([label, value]) => (
+                      <div
+                        key={label}
+                        className="rounded-2xl border border-border bg-secondary px-4 py-3"
+                      >
+                        <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                          {label}
+                        </div>
+                        <div className="mt-1 font-semibold text-foreground">{value}</div>
                       </div>
-                      <input
-                        type="number"
-                        min={1}
-                        placeholder={t("donate.customAmount")}
-                        value={customAmount}
-                        onChange={(e) => {
-                          setCustomAmount(e.target.value);
-                          setAmount(0);
-                        }}
-                        onClick={(e) => e.stopPropagation()}
-                        className="w-full rounded-full border-2 border-border px-5 py-2.5 text-sm focus:outline-none focus:border-primary"
-                      />
-                    </div>
-                  )}
-                </button>
+                    ))}
+                  </div>
+                </div>
 
-                <div className="rounded-2xl p-4 bg-secondary border border-border flex gap-3">
-                  <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <div className="text-xs text-muted-foreground">
-                    <span className="font-bold text-foreground">{t("donate.tax")}</span>{" "}
-                    {t("donate.receipt")}
+                <div className="rounded-3xl p-6 bg-card border border-border shadow-soft">
+                  <div className="flex items-center gap-2 text-primary">
+                    <ShieldCheck className="h-5 w-5" />
+                    <h3 className="font-display text-2xl font-bold text-foreground">
+                      Registration and Tax Details
+                    </h3>
+                  </div>
+                  <div className="mt-5 space-y-3">
+                    {complianceCards.map((item) => (
+                      <div
+                        key={item.title}
+                        className="rounded-2xl border border-border bg-secondary px-4 py-3"
+                      >
+                        <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                          {item.title}
+                        </div>
+                        <div className="mt-1 font-semibold text-foreground">{item.value}</div>
+                        <div className="mt-1 text-xs text-muted-foreground">{item.detail}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
 
-              {/* Form */}
-              <form
-                onSubmit={handleSubmit}
-                className="lg:col-span-3 rounded-3xl p-6 md:p-10 bg-card border border-border shadow-soft space-y-4"
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <Heart className="h-5 w-5 text-accent fill-current" />
-                  <h2 className="font-display text-2xl font-bold">Donor Details</h2>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <Field
-                    label={t("donate.form.name")}
-                    value={form.name}
-                    onChange={(v) => setForm({ ...form, name: v })}
-                    required
-                  />
-                  <Field
-                    label={t("donate.form.mobile")}
-                    value={form.mobile}
-                    onChange={(v) => setForm({ ...form, mobile: v })}
-                    type="tel"
-                    pattern="[0-9]{10}"
-                    required
-                  />
-                  <Field
-                    label={t("donate.form.email")}
-                    value={form.email}
-                    onChange={(v) => setForm({ ...form, email: v })}
-                    type="email"
-                    required
-                  />
-                  <Field
-                    label={t("donate.form.pan")}
-                    value={form.pan}
-                    onChange={(v) => setForm({ ...form, pan: v.toUpperCase() })}
-                    pattern="[A-Z]{5}[0-9]{4}[A-Z]"
-                  />
-                </div>
-                <Field
-                  label={t("donate.form.address")}
-                  value={form.address}
-                  onChange={(v) => setForm({ ...form, address: v })}
-                  required
-                />
-
-                {mode === "onetime" && (
-                  <Field
-                    label={t("donate.form.amount")}
-                    type="number"
-                    value={String(customAmount || amount || "")}
-                    onChange={(v) => {
-                      setCustomAmount(v);
-                      setAmount(0);
-                    }}
-                    required
-                  />
-                )}
-
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 gradient-accent rounded-full py-4 font-bold text-accent-foreground text-base shadow-glow-orange hover:scale-[1.01] transition"
-                  >
-                    <Heart className="h-4 w-4 fill-current" />
-                    {mode === "monthly" ? t("donate.monthlyCta") : t("donate.proceed")}
-                    <span className="opacity-80">
-                      · ₹
-                      {(mode === "monthly"
-                        ? 99
-                        : Number(customAmount) || amount || 0
-                      ).toLocaleString("en-IN")}
-                    </span>
-                  </button>
-                  <div className="mt-3 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-                    <ReceiptText className="h-3.5 w-3.5" /> 80G eligible · 100% secure · Razorpay
-                    integration coming soon
+              <div className="lg:col-span-3 rounded-3xl p-6 md:p-10 bg-card border border-border shadow-soft h-full flex flex-col">
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Heart className="h-5 w-5 text-accent fill-current" />
+                    <h2 className="font-display text-2xl font-bold">Donor Details</h2>
                   </div>
+                  <p className="text-sm text-muted-foreground">
+                    Use this form after making a bank transfer so the trust team can follow up on
+                    your donation and receipt support.
+                  </p>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <Field
+                      label="Full name"
+                      value={form.name}
+                      onChange={(v) => setForm({ ...form, name: v })}
+                      required
+                    />
+                    <Field
+                      label="Mobile number"
+                      value={form.mobile}
+                      onChange={(v) => setForm({ ...form, mobile: v })}
+                      type="tel"
+                      pattern="[0-9]{10}"
+                      required
+                    />
+                    <Field
+                      label="Email"
+                      value={form.email}
+                      onChange={(v) => setForm({ ...form, email: v })}
+                      type="email"
+                      required
+                    />
+                    <Field
+                      label="PAN for receipt"
+                      value={form.pan}
+                      onChange={(v) => setForm({ ...form, pan: v.toUpperCase() })}
+                      pattern="[A-Z]{5}[0-9]{4}[A-Z]"
+                    />
+                  </div>
+                  <Field
+                    label="Address"
+                    value={form.address}
+                    onChange={(v) => setForm({ ...form, address: v })}
+                    required
+                  />
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <Field
+                      label="Donation amount"
+                      type="number"
+                      value={form.amount}
+                      onChange={(v) => setForm({ ...form, amount: v })}
+                      required
+                    />
+                    <Field
+                      label="Bank transfer reference"
+                      value={form.reference}
+                      onChange={(v) => setForm({ ...form, reference: v })}
+                      required
+                    />
+                  </div>
+
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      className="w-full inline-flex items-center justify-center gap-2 gradient-accent rounded-full py-4 font-bold text-accent-foreground text-base shadow-glow-orange hover:scale-[1.01] transition"
+                    >
+                      <Heart className="h-4 w-4 fill-current" />
+                      Share Donation Details
+                    </button>
+                    <div className="mt-4 grid sm:grid-cols-2 gap-3 text-xs text-muted-foreground">
+                      <div className="rounded-2xl border border-border bg-secondary px-4 py-3 flex gap-2">
+                        <ReceiptText className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                        80G and 12A details are shown above for receipt and compliance support.
+                      </div>
+                      <div className="rounded-2xl border border-border bg-secondary px-4 py-3 flex gap-2">
+                        <Mail className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                        For urgent receipt help, email {siteProfile.email} or call{" "}
+                        {siteProfile.primaryPhone}.
+                      </div>
+                    </div>
+                  </div>
+                </form>
+
+                <div className="mt-6 flex-1 rounded-3xl overflow-hidden border border-border bg-secondary/40">
+                  <div className="flex items-start gap-3 border-b border-border px-5 py-4">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl gradient-primary text-primary-foreground shadow-glow-blue">
+                      <MapPin className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-foreground">
+                        Visit the Trust Office
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {siteProfile.addressShort}
+                      </p>
+                    </div>
+                  </div>
+                  <iframe
+                    title="Trust Office Location"
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(siteProfile.mapQuery)}&output=embed`}
+                    className="h-[320px] w-full md:h-full md:min-h-[340px]"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
                 </div>
-              </form>
+              </div>
             </div>
           )}
         </div>

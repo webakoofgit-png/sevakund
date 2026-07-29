@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
 import {
   Droplet,
   Eye,
@@ -13,17 +12,18 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/Breadcrumb";
 import { originalImages } from "@/lib/original-images";
+import { siteProfile } from "@/lib/site-profile";
 
 const createFileRoute = (_path: string) => (config: unknown) => config;
 
 export const Route = createFileRoute("/activities")({
   head: () => ({
     meta: [
-      { title: "Our Activities — Dr. A.G.S.S.T Trust" },
+      { title: "Our Activities - Dr. A.G.S.S.T Trust" },
       {
         name: "description",
         content:
-          "Blood donation drives, cataract surgeries, flood relief, village adoption and more — programs across Maharashtra.",
+          "Education support, healthcare, relief work, and community development activities undertaken by Sevakund.",
       },
       { property: "og:title", content: "Our Activities" },
       { property: "og:description", content: "Programs across districts in Maharashtra." },
@@ -48,15 +48,14 @@ const IMAGES = [
 ];
 
 export default function ActivitiesPage() {
-  const { t } = useTranslation();
-  const items = t("activities.list", { returnObjects: true }) as Array<{ t: string; d: string }>;
+  const items = siteProfile.activityHighlights;
 
   return (
     <>
       <PageHero
-        title={t("activities.title")}
-        subtitle={t("activities.subtitle")}
-        breadcrumb={t("nav.activities")}
+        title="Activities"
+        subtitle="Recent work highlighted in the trust profile includes education support, relief distribution, healthcare help, and community outreach."
+        breadcrumb="Activities"
         image={originalImages.activities}
       />
 
@@ -67,7 +66,7 @@ export default function ActivitiesPage() {
               const Icon = ICONS[i];
               return (
                 <motion.article
-                  key={it.t}
+                  key={it.title}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -88,11 +87,13 @@ export default function ActivitiesPage() {
                       <Icon className="h-5 w-5 text-accent-foreground" />
                     </div>
                     <h3 className="absolute bottom-4 left-4 right-4 font-display text-xl font-bold text-white">
-                      {it.t}
+                      {it.title}
                     </h3>
                   </div>
                   <div className="p-6">
-                    <p className="text-sm text-muted-foreground leading-relaxed">{it.d}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {it.description}
+                    </p>
                   </div>
                 </motion.article>
               );

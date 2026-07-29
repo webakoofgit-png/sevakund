@@ -13,7 +13,7 @@ import FounderPage from "./routes/founder";
 import GalleryPage from "./routes/gallery";
 
 const titles: Record<string, string> = {
-  "/": "Dr. A.G.S.S.T Trust - Together We Can Transform Lives",
+  "/": "Dr. A.G.S.S.T Trust - Sevakund",
   "/about": "About Us - Dr. A.G.S.S.T Trust",
   "/founder": "Founder - Dr. Anilkumar Baliram Gaikwad",
   "/activities": "Our Activities - Dr. A.G.S.S.T Trust",

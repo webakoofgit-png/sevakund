@@ -28,7 +28,7 @@ export function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg border-b border-border shadow-soft transition-all duration-300">
       <div className="container-x mx-auto max-w-7xl flex h-16 md:h-20 items-center justify-between">
-        <Link to="/" className="shrink-0">
+        <Link to="/" className="shrink-0 inline-flex items-center py-2">
           <Logo className="h-10 w-10 md:h-11 md:w-11" variant="dark" />
         </Link>
 

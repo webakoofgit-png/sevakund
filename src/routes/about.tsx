@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
 import {
   Target,
   HandHeart,
@@ -13,22 +12,23 @@ import {
 import { PageHero } from "@/components/Breadcrumb";
 import { SectionHeader } from "@/components/SectionHeader";
 import { originalImages } from "@/lib/original-images";
+import { siteProfile, trustFactCards } from "@/lib/site-profile";
 
 const createFileRoute = (_path: string) => (config: unknown) => config;
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Dr. A.G.S.S.T Trust" },
+      { title: "About Us - Dr. A.G.S.S.T Trust" },
       {
         name: "description",
         content:
-          "Learn about Dr. Anilkumar Gaikwad Samajik Sevakund Trust — our vision, mission, values and story.",
+          "Learn about Sevakund's trust profile, mission, focus areas, and official details.",
       },
       { property: "og:title", content: "About Dr. A.G.S.S.T Trust" },
       {
         property: "og:description",
-        content: "Vision, mission and story of our work across Maharashtra.",
+        content: "Vision, mission, focus areas, and trust facts from the Sevakund profile.",
       },
       { property: "og:url", content: "/about" },
     ],
@@ -38,26 +38,31 @@ export const Route = createFileRoute("/about")({
 });
 
 export default function AboutPage() {
-  const { t } = useTranslation();
-  const pillars = t("about.pillars", { returnObjects: true }) as Array<{ t: string; d: string }>;
   const pillarIcons = [Stethoscope, GraduationCap, Users, Leaf];
 
   return (
     <>
       <PageHero
-        title={t("about.title")}
-        subtitle={t("about.body")}
-        breadcrumb={t("nav.about")}
+        title="About the Trust"
+        subtitle={siteProfile.summary}
+        breadcrumb="About"
         image={originalImages.about}
       />
 
-      {/* VMV cards */}
       <section className="py-20 md:py-28">
         <div className="container-x mx-auto max-w-7xl grid md:grid-cols-3 gap-6">
           {[
-            { t: t("about.vision"), d: t("about.visionBody"), Icon: Target },
-            { t: t("about.mission"), d: t("about.missionBody"), Icon: HandHeart },
-            { t: t("about.values"), d: t("about.valuesBody"), Icon: ShieldCheck },
+            { t: "Vision", d: siteProfile.vision, Icon: Target },
+            {
+              t: "Mission",
+              d: siteProfile.missions.join(" "),
+              Icon: HandHeart,
+            },
+            {
+              t: "Values",
+              d: siteProfile.values.join(" / "),
+              Icon: ShieldCheck,
+            },
           ].map((v, i) => (
             <motion.div
               key={v.t}
@@ -77,16 +82,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Pillars */}
       <section className="py-20 md:py-28 bg-secondary">
         <div className="container-x mx-auto max-w-7xl">
-          <SectionHeader eyebrow="Foundations" title={t("about.pillarsTitle")} />
+          <SectionHeader
+            eyebrow="Focus Areas"
+            title="What Sevakund works on"
+            subtitle="These six focus areas are listed in the trust profile."
+          />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {pillars.map((p, i) => {
+            {siteProfile.focusAreas.map((p, i) => {
               const Icon = pillarIcons[i] ?? Sparkles;
               return (
                 <motion.div
-                  key={p.t}
+                  key={p.title}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -96,8 +104,8 @@ export default function AboutPage() {
                   <div className="h-14 w-14 mx-auto rounded-full gradient-accent grid place-items-center text-white">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <h4 className="mt-4 font-display text-lg font-bold">{p.t}</h4>
-                  <p className="mt-2 text-sm text-muted-foreground">{p.d}</p>
+                  <h4 className="mt-4 font-display text-lg font-bold">{p.title}</h4>
+                  <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
                 </motion.div>
               );
             })}
@@ -105,7 +113,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Story */}
       <section className="py-20 md:py-28">
         <div className="container-x mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
           <motion.img
@@ -113,11 +120,11 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             src={originalImages.about}
-            alt="Story"
+            alt="Trust field work"
             width={1200}
             height={900}
             loading="lazy"
-            className="aspect-[4/3] rounded-3xl shadow-elevated w-full object-cover"
+            className="aspect-[4/3] md:aspect-[5/4] lg:aspect-[6/5] rounded-3xl shadow-elevated w-full object-cover"
           />
           <motion.div
             initial={{ opacity: 0, x: 30 }}
@@ -125,27 +132,25 @@ export default function AboutPage() {
             viewport={{ once: true }}
           >
             <div className="text-xs font-bold uppercase tracking-[0.18em] text-accent mb-3">
-              Heritage
+              Trust Fact Sheet
             </div>
             <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight">
-              {t("about.storyTitle")}
+              Profile details from the Sevakund document
             </h2>
             <p className="mt-5 text-muted-foreground leading-relaxed text-base md:text-lg">
-              {t("about.storyBody")}
+              {siteProfile.name} was established in {siteProfile.yearEstablished} and formally
+              registered on {siteProfile.registrationDate}. The profile lists{" "}
+              {siteProfile.boardMembers} board members and outlines a service model rooted in
+              dignity, social justice, and environmental care.
             </p>
-            <div className="mt-8 grid grid-cols-3 gap-4">
-              {[
-                { n: "20K+", l: "Lives" },
-                { n: "120+", l: "Villages" },
-                { n: "800+", l: "Volunteers" },
-              ].map((s) => (
-                <div
-                  key={s.l}
-                  className="text-center p-4 rounded-2xl bg-secondary border border-border"
-                >
-                  <div className="font-display text-2xl font-bold text-gradient-primary">{s.n}</div>
-                  <div className="text-xs text-muted-foreground uppercase tracking-wide mt-1">
-                    {s.l}
+            <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {trustFactCards.map((s) => (
+                <div key={s.label} className="p-4 rounded-2xl bg-secondary border border-border">
+                  <div className="text-xs text-muted-foreground uppercase tracking-wide">
+                    {s.label}
+                  </div>
+                  <div className="mt-2 font-display text-xl font-bold text-gradient-primary">
+                    {s.value}
                   </div>
                 </div>
               ))}

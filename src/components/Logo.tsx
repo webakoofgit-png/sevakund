@@ -12,7 +12,12 @@ export function Logo({
   const text = variant === "light" ? "text-white" : "text-[var(--ink)]";
   return (
     <div className="flex items-center gap-3">
-      <svg viewBox="0 0 100 110" className={className} aria-hidden="true">
+      <svg
+        viewBox="0 0 100 124"
+        className={`${className} block shrink-0`}
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+      >
         {/* Teardrop generator: pointed top, rounded bottom — concentric rings */}
         {/* Outer orange teardrop */}
         <path
@@ -37,7 +42,9 @@ export function Logo({
       </svg>
       {showText && (
         <div className="leading-tight">
-          <div className={`font-display font-bold text-base md:text-lg ${text}`}>Sevakund sanstha</div>
+          <div className={`font-display font-bold text-base md:text-lg ${text}`}>
+            Sevakund sanstha
+          </div>
         </div>
       )}
     </div>

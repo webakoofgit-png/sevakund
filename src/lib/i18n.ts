@@ -70,15 +70,30 @@ const en = {
     bio: "Dr. Anilkumar Baliram Gaikwad is a distinguished engineer and public servant whose career spans decades of dedicated service to the people of Maharashtra. From contributing to landmark government infrastructure projects to founding the Samajik Sevakund Trust, his work embodies the union of technical excellence and human-centered leadership.",
     journeyTitle: "Journey",
     awardsTitle: "Awards & Honors",
+    awardsSubtitle:
+      "Recognizing our commitment to excellence, innovation, and positive impact in society.",
+    awardsCta: "View Details",
     awards: [
       {
         y: "2024",
         t: "Lokmat Maharashtra Ratna Award",
         d: "For outstanding contribution to public service.",
       },
-      { y: "2023", t: "Rashtriya Gaurav Puraskar", d: "Recognising sustained social impact." },
-      { y: "2022", t: "SKOCH Award", d: "Excellence in governance and innovation." },
-      { y: "2020", t: "Best Engineer Award", d: "Lifetime engineering achievement." },
+      {
+        y: "2023",
+        t: "Rashtriya Gaurav Puraskar",
+        d: "Recognizing sustained social impact.",
+      },
+      {
+        y: "2022",
+        t: "SKOCH Award",
+        d: "Excellence in governance and innovation.",
+      },
+      {
+        y: "2020",
+        t: "Best Engineer Award",
+        d: "Lifetime engineering achievement.",
+      },
     ],
     timeline: [
       { y: "1985", t: "Graduated in Engineering", d: "Began career in public infrastructure." },
