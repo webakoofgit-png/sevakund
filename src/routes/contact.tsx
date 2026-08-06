@@ -95,12 +95,12 @@ export default function ContactPage() {
       />
 
       <section className="py-16 md:py-24">
-        <div className="container-x mx-auto max-w-7xl grid gap-6 lg:grid-cols-5 items-stretch">
+        <div className="container-x mx-auto grid max-w-7xl items-stretch gap-6 xl:grid-cols-5">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-3 flex h-full flex-col rounded-3xl border border-border bg-card p-6 md:p-8 shadow-soft hover:shadow-elevated transition"
+            className="flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-soft transition hover:shadow-elevated md:p-8 xl:col-span-3"
           >
             <div className="h-12 w-12 rounded-2xl gradient-accent grid place-items-center text-accent-foreground shadow-glow-orange">
               <MapPin className="h-6 w-6" />
@@ -108,7 +108,7 @@ export default function ContactPage() {
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.22em] text-primary">
               Registered Office
             </p>
-            <h3 className="mt-2 font-display text-3xl font-bold text-foreground">
+            <h3 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
               {t("contact.address")}
             </h3>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
@@ -118,18 +118,18 @@ export default function ContactPage() {
             <div className="mt-6 rounded-2xl border border-border bg-secondary px-5 py-5">
               <p className="text-base leading-8 text-foreground">{siteProfile.address}</p>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={mapHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full gradient-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-glow-blue"
+                className="inline-flex w-full items-center justify-center rounded-full gradient-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-glow-blue sm:w-auto"
               >
                 Get Directions
               </a>
               <a
                 href={`tel:${siteProfile.primaryPhone}`}
-                className="inline-flex items-center rounded-full border border-border px-5 py-3 text-sm font-bold text-foreground transition hover:border-accent"
+                className="inline-flex w-full items-center justify-center rounded-full border border-border px-5 py-3 text-sm font-bold text-foreground transition hover:border-accent sm:w-auto"
               >
                 Call Office
               </a>
@@ -167,7 +167,7 @@ export default function ContactPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="lg:col-span-2 rounded-3xl border border-border bg-card p-6 md:p-8 shadow-soft hover:shadow-elevated transition"
+            className="rounded-3xl border border-border bg-card p-6 shadow-soft transition hover:shadow-elevated md:p-8 xl:col-span-2"
           >
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
               Quick Contact
@@ -220,8 +220,8 @@ export default function ContactPage() {
       </section>
 
       <section className="pb-20 md:pb-28">
-        <div className="container-x mx-auto max-w-7xl grid lg:grid-cols-5 gap-8">
-          <div className="lg:col-span-3 rounded-3xl p-6 md:p-10 bg-card border border-border shadow-soft">
+        <div className="container-x mx-auto grid max-w-7xl gap-8 xl:grid-cols-5">
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-soft md:p-10 xl:col-span-3">
             {sent ? (
               <div className="text-center py-10">
                 <div className="h-16 w-16 mx-auto rounded-full gradient-accent grid place-items-center">
@@ -275,10 +275,10 @@ export default function ContactPage() {
                     className="mt-1.5 w-full rounded-xl border-2 border-border bg-background px-4 py-2.5 text-sm focus:outline-none focus:border-primary transition resize-none"
                   />
                 </label>
-                <div className="flex flex-wrap gap-3 pt-2">
+                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 gradient-primary rounded-full px-6 py-3 font-bold text-primary-foreground shadow-glow-blue"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full gradient-primary px-6 py-3 font-bold text-primary-foreground shadow-glow-blue sm:w-auto"
                   >
                     <Send className="h-4 w-4" /> {t("contact.send")}
                   </button>
@@ -286,7 +286,7 @@ export default function ContactPage() {
                     href={`https://wa.me/${siteProfile.whatsappNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border-2 border-border px-6 py-3 font-bold hover:border-accent transition"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-border px-6 py-3 font-bold transition hover:border-accent sm:w-auto"
                   >
                     <MessageCircle className="h-4 w-4" /> {t("contact.whatsapp")}
                   </a>
@@ -295,11 +295,11 @@ export default function ContactPage() {
             )}
           </div>
 
-          <div className="lg:col-span-2 rounded-3xl overflow-hidden border border-border shadow-soft min-h-[400px]">
+          <div className="min-h-[320px] overflow-hidden rounded-3xl border border-border shadow-soft sm:min-h-[400px] xl:col-span-2">
             <iframe
               title="Office Location"
               src={`https://www.google.com/maps?q=${encodeURIComponent(siteProfile.mapQuery)}&output=embed`}
-              className="w-full h-full min-h-[400px]"
+              className="h-full min-h-[320px] w-full sm:min-h-[400px]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

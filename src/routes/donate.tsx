@@ -72,7 +72,7 @@ export default function DonatePage() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="rounded-3xl p-10 md:p-16 bg-card border border-border shadow-elevated text-center"
+              className="rounded-3xl border border-border bg-card p-8 text-center shadow-elevated md:p-16"
             >
               <div className="h-16 w-16 mx-auto rounded-full gradient-accent grid place-items-center shadow-glow-orange">
                 <Check className="h-8 w-8 text-accent-foreground" />
@@ -105,8 +105,8 @@ export default function DonatePage() {
               </button>
             </motion.div>
           ) : (
-            <div className="grid lg:grid-cols-5 gap-8">
-              <div className="lg:col-span-2 space-y-5">
+            <div className="grid gap-8 xl:grid-cols-5">
+              <div className="space-y-5 xl:col-span-2">
                 <div className="rounded-3xl p-6 bg-card border border-border shadow-soft">
                   <div className="flex items-center gap-2 text-accent">
                     <Landmark className="h-5 w-5" />
@@ -130,7 +130,9 @@ export default function DonatePage() {
                         <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                           {label}
                         </div>
-                        <div className="mt-1 font-semibold text-foreground">{value}</div>
+                        <div className="mt-1 break-words font-semibold text-foreground">
+                          {value}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -152,7 +154,9 @@ export default function DonatePage() {
                         <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                           {item.title}
                         </div>
-                        <div className="mt-1 font-semibold text-foreground">{item.value}</div>
+                        <div className="mt-1 break-words font-semibold text-foreground">
+                          {item.value}
+                        </div>
                         <div className="mt-1 text-xs text-muted-foreground">{item.detail}</div>
                       </div>
                     ))}
@@ -160,7 +164,7 @@ export default function DonatePage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-3 rounded-3xl p-6 md:p-10 bg-card border border-border shadow-soft h-full flex flex-col">
+              <div className="flex h-full flex-col rounded-3xl border border-border bg-card p-5 shadow-soft sm:p-6 md:p-8 xl:col-span-3 xl:p-10">
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Heart className="h-5 w-5 text-accent fill-current" />
@@ -225,12 +229,12 @@ export default function DonatePage() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 gradient-accent rounded-full py-4 font-bold text-accent-foreground text-base shadow-glow-orange hover:scale-[1.01] transition"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full gradient-accent py-4 text-base font-bold text-accent-foreground shadow-glow-orange transition hover:scale-[1.01]"
                     >
                       <Heart className="h-4 w-4 fill-current" />
                       Share Donation Details
                     </button>
-                    <div className="mt-4 grid sm:grid-cols-2 gap-3 text-xs text-muted-foreground">
+                    <div className="mt-4 grid gap-3 text-xs text-muted-foreground sm:grid-cols-2">
                       <div className="rounded-2xl border border-border bg-secondary px-4 py-3 flex gap-2">
                         <ReceiptText className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                         80G and 12A details are shown above for receipt and compliance support.
@@ -261,7 +265,7 @@ export default function DonatePage() {
                   <iframe
                     title="Trust Office Location"
                     src={`https://www.google.com/maps?q=${encodeURIComponent(siteProfile.mapQuery)}&output=embed`}
-                    className="h-[320px] w-full md:h-full md:min-h-[340px]"
+                    className="h-[280px] w-full sm:h-[320px] md:h-full md:min-h-[340px]"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />

@@ -63,7 +63,7 @@ export function Footer() {
   }));
 
   return (
-    <footer className="relative overflow-hidden bg-[radial-gradient(circle_at_top,oklch(0.22_0.08_250)_0%,oklch(0.13_0.05_250)_38%,oklch(0.1_0.04_248)_100%)] pt-24 pb-8 text-white">
+    <footer className="relative overflow-hidden bg-[radial-gradient(circle_at_top,oklch(0.22_0.08_250)_0%,oklch(0.13_0.05_250)_38%,oklch(0.1_0.04_248)_100%)] pt-20 pb-8 text-white md:pt-24">
       <div className="pointer-events-none absolute inset-0">
         <motion.div
           className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-[oklch(0.76_0.18_48/0.18)] blur-3xl"
@@ -148,7 +148,7 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="relative overflow-hidden rounded-[2rem] border border-white/14 bg-[linear-gradient(135deg,oklch(0.18_0.06_250/0.96),oklch(0.15_0.05_248/0.9))] px-6 py-8 shadow-[0_30px_80px_-32px_rgba(0,0,0,0.85)] md:px-10 lg:px-12"
+          className="relative overflow-hidden rounded-[2rem] border border-white/14 bg-[linear-gradient(135deg,oklch(0.18_0.06_250/0.96),oklch(0.15_0.05_248/0.9))] px-5 py-7 shadow-[0_30px_80px_-32px_rgba(0,0,0,0.85)] sm:px-6 md:px-10 lg:px-12"
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_left,oklch(0.76_0.18_48/0.18),transparent_26%),radial-gradient(circle_at_right,oklch(0.58_0.16_245/0.2),transparent_28%)]" />
           <motion.div
@@ -169,9 +169,9 @@ export function Footer() {
             <HandHeart className="h-28 w-28" strokeWidth={1.6} />
           </motion.div>
 
-          <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:pl-44 lg:pr-44">
+          <div className="relative grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:pl-32 lg:pr-32 xl:pl-44 xl:pr-44">
             <div>
-              <h3 className="max-w-3xl font-display text-3xl font-bold leading-tight md:text-4xl xl:text-[3.3rem]">
+              <h3 className="max-w-3xl font-display text-2xl font-bold leading-tight sm:text-3xl md:text-4xl xl:text-[3.3rem]">
                 {highlightedPhrase ? (
                   <>
                     {leadingPhrase}{" "}
@@ -181,7 +181,7 @@ export function Footer() {
                   ctaTitle
                 )}
               </h3>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-white/78 md:text-lg">
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-white/78 sm:text-base md:text-lg md:leading-8">
                 Bank transfer details, 80G, 12A, NGO Darpan, and CSR information are available on
                 the donate page.
               </p>
@@ -189,7 +189,7 @@ export function Footer() {
 
             <Link
               to="/donate"
-              className="inline-flex items-center justify-center gap-2 rounded-full gradient-accent px-7 py-4 text-base font-bold text-accent-foreground shadow-[0_18px_48px_-18px_rgba(255,157,63,0.8)] transition-transform hover:scale-[1.03]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full gradient-accent px-7 py-4 text-base font-bold text-accent-foreground shadow-[0_18px_48px_-18px_rgba(255,157,63,0.8)] transition-transform hover:scale-[1.03] sm:w-auto"
             >
               <Heart className="h-4 w-4 fill-current" />
               {t("nav.donateNow")}
@@ -209,8 +209,8 @@ export function Footer() {
               >
                 <div className="flex items-center gap-4">
                   <Logo className="h-14 w-14" showText={false} variant="light" />
-                  <div>
-                    <div className="font-display text-[2rem] font-bold leading-none">
+                  <div className="min-w-0">
+                    <div className="font-display text-[1.55rem] font-bold leading-none sm:text-[2rem]">
                       Sevakund sanstha
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-white/52">
@@ -221,7 +221,7 @@ export function Footer() {
                   </div>
                 </div>
 
-                <p className="mt-7 max-w-sm text-lg leading-10 text-white/76">
+                <p className="mt-7 max-w-sm text-base leading-8 text-white/76 sm:text-lg sm:leading-10">
                   Founded in 2023, Sevakund works in health, education, women&apos;s empowerment,
                   watershed rehabilitation, sustainable agriculture, and WASH across Maharashtra.
                 </p>
@@ -413,7 +413,7 @@ export function Footer() {
 function FooterHeading({ children }: { children: string }) {
   return (
     <div>
-      <h4 className="font-display text-[2rem] font-bold text-white">{children}</h4>
+      <h4 className="font-display text-2xl font-bold text-white sm:text-[2rem]">{children}</h4>
       <div className="mt-3 h-[3px] w-12 rounded-full gradient-accent" />
     </div>
   );
@@ -421,7 +421,7 @@ function FooterHeading({ children }: { children: string }) {
 
 function FooterShowcase() {
   return (
-    <div className="relative min-h-[360px] overflow-hidden px-2 py-6 md:min-h-[430px] lg:min-h-[470px]">
+    <div className="relative min-h-[280px] overflow-hidden px-2 py-6 sm:min-h-[320px] md:min-h-[430px] lg:min-h-[470px]">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,28,0.02)_0%,rgba(7,12,28,0.08)_18%,rgba(7,12,28,0.22)_36%,rgba(7,12,28,0.62)_64%,rgba(7,12,28,0.94)_100%),radial-gradient(circle_at_16%_70%,rgba(84,106,192,0.18)_0%,rgba(84,106,192,0.11)_16%,rgba(84,106,192,0.05)_28%,rgba(84,106,192,0.015)_42%,rgba(84,106,192,0)_58%),radial-gradient(circle_at_24%_88%,rgba(255,163,76,0.12)_0%,rgba(255,163,76,0.07)_12%,rgba(255,163,76,0.025)_24%,rgba(255,163,76,0)_38%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,12,28,0.04)_0%,rgba(7,12,28,0.05)_34%,rgba(7,12,28,0.08)_58%,rgba(7,12,28,0.16)_74%,rgba(7,12,28,0.32)_88%,rgba(7,12,28,0.48)_100%)]" />
@@ -439,7 +439,7 @@ function FooterShowcase() {
       />
 
       <motion.div
-        className="absolute left-0 bottom-0 h-[88%] w-[min(34rem,56vw)] min-w-[300px] text-[rgba(198,210,255,0.14)]"
+        className="absolute left-0 bottom-0 h-[88%] w-[min(34rem,74vw)] min-w-[220px] text-[rgba(198,210,255,0.14)] sm:min-w-[260px] md:w-[min(34rem,56vw)] md:min-w-[300px]"
         animate={{ y: [0, -10, 0], opacity: [0.48, 0.66, 0.48] }}
         transition={{ duration: 8.5, repeat: Infinity, ease: "easeInOut" }}
         style={{
@@ -491,16 +491,16 @@ function FooterShowcase() {
         </svg>
       </motion.div>
 
-      <div className="relative z-10 flex flex-col items-center justify-start pt-10 text-center md:pt-12 lg:-translate-x-20 xl:-translate-x-28">
-        <div className="font-ornate text-[3.3rem] italic leading-none text-white/92 md:text-[4.9rem]">
+      <div className="relative z-10 flex flex-col items-center justify-start pt-8 text-center sm:pt-10 md:pt-12 lg:-translate-x-20 xl:-translate-x-28">
+        <div className="font-ornate text-[2.25rem] italic leading-none text-white/92 sm:text-[3.3rem] md:text-[4.9rem]">
           Together for a
         </div>
-        <div className="mt-1 bg-[linear-gradient(135deg,#ffbb67_0%,#ff933a_46%,#ff7b2e_100%)] bg-clip-text font-script text-[4.5rem] leading-none text-transparent md:text-[6.6rem]">
+        <div className="mt-1 bg-[linear-gradient(135deg,#ffbb67_0%,#ff933a_46%,#ff7b2e_100%)] bg-clip-text font-script text-[3.15rem] leading-none text-transparent sm:text-[4.5rem] md:text-[6.6rem]">
           Better Tomorrow
         </div>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-[11px] font-semibold uppercase tracking-[0.34em] text-white/44 md:gap-6">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-white/44 sm:mt-10 sm:gap-4 sm:text-[11px] sm:tracking-[0.34em] md:gap-6">
           {footerMantra.map((item, index) => (
-            <span key={item} className="inline-flex items-center gap-4 md:gap-6">
+            <span key={item} className="inline-flex items-center gap-3 sm:gap-4 md:gap-6">
               {index > 0 ? <span className="h-1 w-1 rounded-full bg-white/30" /> : null}
               <span>{item}</span>
             </span>

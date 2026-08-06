@@ -50,7 +50,7 @@ export default function AboutPage() {
       />
 
       <section className="py-20 md:py-28">
-        <div className="container-x mx-auto max-w-7xl grid md:grid-cols-3 gap-6">
+        <div className="container-x mx-auto grid max-w-7xl gap-6 md:grid-cols-2 xl:grid-cols-3">
           {[
             { t: "Vision", d: siteProfile.vision, Icon: Target },
             {
@@ -82,14 +82,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28 bg-secondary">
+      <section className="bg-secondary py-20 md:py-28">
         <div className="container-x mx-auto max-w-7xl">
           <SectionHeader
             eyebrow="Focus Areas"
             title="What Sevakund works on"
             subtitle="These six focus areas are listed in the trust profile."
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {siteProfile.focusAreas.map((p, i) => {
               const Icon = pillarIcons[i] ?? Sparkles;
               return (
@@ -114,7 +114,7 @@ export default function AboutPage() {
       </section>
 
       <section className="py-20 md:py-28">
-        <div className="container-x mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
+        <div className="container-x mx-auto grid max-w-7xl items-center gap-10 md:gap-12 lg:grid-cols-2">
           <motion.img
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -143,7 +143,7 @@ export default function AboutPage() {
               {siteProfile.boardMembers} board members and outlines a service model rooted in
               dignity, social justice, and environmental care.
             </p>
-            <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {trustFactCards.map((s) => (
                 <div key={s.label} className="p-4 rounded-2xl bg-secondary border border-border">
                   <div className="text-xs text-muted-foreground uppercase tracking-wide">

@@ -11,7 +11,7 @@ export function Logo({
 }) {
   const text = variant === "light" ? "text-white" : "text-[var(--ink)]";
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
       <svg
         viewBox="0 0 100 124"
         className={`${className} block shrink-0`}
@@ -41,8 +41,10 @@ export function Logo({
         />
       </svg>
       {showText && (
-        <div className="leading-tight">
-          <div className={`font-display font-bold text-base md:text-lg ${text}`}>
+        <div className="min-w-0 leading-tight">
+          <div
+            className={`truncate font-display font-bold text-[0.95rem] sm:text-base md:text-lg ${text}`}
+          >
             Sevakund sanstha
           </div>
         </div>

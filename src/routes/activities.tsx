@@ -61,7 +61,7 @@ export default function ActivitiesPage() {
 
       <section className="py-20 md:py-28">
         <div className="container-x mx-auto max-w-7xl">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((it, i) => {
               const Icon = ICONS[i];
               return (
@@ -73,7 +73,7 @@ export default function ActivitiesPage() {
                   transition={{ delay: i * 0.05 }}
                   className="group rounded-3xl overflow-hidden bg-card border border-border shadow-soft hover:shadow-elevated transition"
                 >
-                  <div className="relative h-56 overflow-hidden">
+                  <div className="relative h-52 overflow-hidden sm:h-56">
                     <img
                       src={IMAGES[i]}
                       alt=""

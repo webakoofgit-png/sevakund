@@ -26,10 +26,10 @@ export function Navbar() {
   }, [location.pathname]);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg border-b border-border shadow-soft transition-all duration-300">
-      <div className="container-x mx-auto max-w-7xl flex h-16 md:h-20 items-center justify-between">
-        <Link to="/" className="shrink-0 inline-flex items-center py-2">
-          <Logo className="h-10 w-10 md:h-11 md:w-11" variant="dark" />
+    <header className="sticky top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg border-b border-border shadow-soft transition-all duration-300">
+      <div className="container-x mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 md:h-20">
+        <Link to="/" className="inline-flex min-w-0 shrink items-center py-2 pr-2">
+          <Logo className="h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11" variant="dark" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
@@ -46,11 +46,11 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:gap-3">
           <LanguageSwitcher variant="dark" />
           <Link
             to="/donate"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full gradient-accent px-4 py-2 text-xs md:text-sm font-bold text-accent-foreground shadow-glow-orange hover:scale-105 transition-transform"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full gradient-accent px-4 py-2 text-xs font-bold text-accent-foreground shadow-glow-orange transition-transform hover:scale-105 md:text-sm"
           >
             <Heart className="h-3.5 w-3.5 fill-current" />
             {t("nav.donateNow")}
@@ -67,7 +67,7 @@ export function Navbar() {
 
       {open && (
         <div className="lg:hidden border-t border-border bg-background animate-fade-in">
-          <nav className="container-x mx-auto max-w-7xl py-4 flex flex-col gap-1">
+          <nav className="container-x mx-auto flex max-w-7xl flex-col gap-1 py-4">
             {navItems.map((item) => (
               <Link
                 key={item.to}

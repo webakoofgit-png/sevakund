@@ -42,7 +42,7 @@ export default function GalleryPage() {
         image={galleryHeroImage}
       />
 
-      <section className="py-20 md:py-28 bg-background">
+      <section className="bg-background py-20 md:py-28">
         <div className="container-x mx-auto max-w-7xl">
           <SectionHeader
             eyebrow="Curated visual highlights"
@@ -55,23 +55,23 @@ export default function GalleryPage() {
             {galleryFieldImages.length + galleryMediaImages.length} curated visuals
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
             <GalleryCard
               image={galleryFieldImages[0]}
-              className="md:col-span-5 h-[320px] md:h-[520px]"
+              className="h-[260px] sm:h-[320px] md:col-span-5 md:h-[520px]"
             />
-            <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-7 md:gap-5">
               {galleryFieldImages.slice(1, 4).map((image, index) => (
                 <GalleryCard
                   key={image.fileName}
                   image={image}
-                  className={`h-[250px] md:h-[250px] ${index === 2 ? "sm:col-span-2" : ""}`}
+                  className={`h-[210px] sm:h-[250px] md:h-[250px] ${index === 2 ? "sm:col-span-2" : ""}`}
                 />
               ))}
             </div>
           </div>
 
-          <div className="mt-5 grid sm:grid-cols-2 gap-5">
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
             {galleryFieldImages.slice(4).map((image, index) => (
               <motion.figure
                 key={image.fileName}
@@ -109,7 +109,7 @@ export default function GalleryPage() {
               subtitle="Posters, recognition boards, and coverage that support the trust's public identity."
               center={false}
             />
-            <div className="grid lg:grid-cols-2 gap-6">
+            <div className="grid gap-6 lg:grid-cols-2">
               {galleryMediaImages.map((image, index) => (
                 <motion.figure
                   key={image.fileName}

@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import {
   Heart,
@@ -19,6 +18,7 @@ import {
   BadgeCheck,
   FileText,
   Landmark,
+  Droplets,
 } from "lucide-react";
 import { Link } from "@/components/AppLink";
 import { Counter } from "@/components/Counter";
@@ -55,7 +55,6 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <StatsSection />
       <AboutPreview />
       <CausesSection />
       <FounderHighlight />
@@ -66,11 +65,56 @@ export default function HomePage() {
   );
 }
 
-const slides = [
-  { img: originalImages.heroRelief, key: "relief" as const },
-  { img: originalImages.heroBlood, key: "blood" as const },
-  { img: originalImages.heroEducation, key: "education" as const },
-];
+const heroProgramCards = [
+  {
+    title: "Health Care",
+    image: originalImages.health,
+    Icon: Stethoscope,
+    accentClass: "from-sky-500 to-blue-700",
+    lineClass: "bg-sky-500",
+  },
+  {
+    title: "Education",
+    image: originalImages.education,
+    Icon: GraduationCap,
+    accentClass: "from-orange-400 to-orange-600",
+    lineClass: "bg-orange-500",
+  },
+  {
+    title: "Women Empowerment",
+    image: originalImages.women,
+    Icon: Users,
+    accentClass: "from-emerald-400 to-green-600",
+    lineClass: "bg-emerald-500",
+  },
+  {
+    title: "Sustainable Agriculture",
+    image: originalImages.agriculture,
+    Icon: Wheat,
+    accentClass: "from-cyan-400 to-teal-600",
+    lineClass: "bg-cyan-500",
+  },
+  {
+    title: "WASH",
+    image: originalImages.activities,
+    Icon: Droplets,
+    accentClass: "from-violet-400 to-purple-600",
+    lineClass: "bg-violet-500",
+  },
+] as const;
+
+const heroPromiseItems = [
+  { label: "Empowering Communities", Icon: HandHeart },
+  { label: "Sustainable Development", Icon: Leaf },
+  { label: "Compassion in Action", Icon: Heart },
+] as const;
+
+const heroImpactStats = [
+  { label: "Established", value: siteProfile.yearEstablished, Icon: Sparkles },
+  { label: "Board Members", value: siteProfile.boardMembers, Icon: Users },
+  { label: "Focus Areas", value: siteProfile.focusAreas.length, Icon: Heart },
+  { label: "Core Competencies", value: siteProfile.coreCompetencies.length, Icon: Award },
+] as const;
 
 const donationVerificationCards = [
   {
@@ -138,83 +182,169 @@ const donationSparkles = [
 
 function HeroSection() {
   const { t } = useTranslation();
-  const [idx, setIdx] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setIdx((i) => (i + 1) % slides.length), 5500);
-    return () => clearInterval(id);
-  }, []);
 
   return (
-    <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
-      <AnimatePresence>
-        <motion.div
-          key={idx}
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.4, ease: "easeOut" }}
-          className="absolute inset-0"
-        >
-          <img
-            src={slides[idx].img}
-            alt=""
-            className="h-full w-full object-cover"
-            width={1920}
-            height={1080}
-          />
-        </motion.div>
-      </AnimatePresence>
-      <div className="absolute inset-0 gradient-overlay" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.18_0.06_250/0.7)] via-[oklch(0.18_0.06_250/0.3)] to-transparent" />
+    <section className="relative overflow-hidden bg-[#08163a] pt-10 md:pt-12 lg:pt-16">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-x-0 top-0 h-[73%] bg-[linear-gradient(180deg,#fffdf9_0%,#fff7ef_50%,#fff0df_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[linear-gradient(180deg,#112e73_0%,#0b2358_38%,#071532_100%)]" />
+        <div className="absolute left-[-4%] top-[14%] h-72 w-72 rounded-full bg-[rgba(255,176,92,0.18)] blur-[135px]" />
+        <div className="absolute left-[34%] top-[28%] h-56 w-56 rounded-full bg-[rgba(255,214,182,0.3)] blur-[120px]" />
+        <div className="absolute right-[4%] top-[10%] h-[28rem] w-[28rem] rounded-full bg-[rgba(255,140,52,0.18)] blur-[155px]" />
+        <div className="absolute right-[12%] top-[16%] h-[20rem] w-[20rem] rounded-full border border-white/20 opacity-30" />
+      </div>
 
-      <div className="relative h-full container-x mx-auto max-w-7xl flex flex-col justify-end pb-10 md:pb-18 text-white">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className="max-w-3xl"
-        >
-          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] mb-6">
-            <Sparkles className="h-3.5 w-3.5 text-accent" /> {siteProfile.shortName}
-          </div>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight">
-            Service, dignity, and practical support for communities
-          </h1>
-          <p className="mt-6 text-base md:text-xl text-white/85 max-w-2xl">{siteProfile.summary}</p>
+      <div className="container-x relative mx-auto max-w-[1480px]">
+        <div className="grid items-start gap-10 pb-10 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-10 lg:pb-16 xl:gap-16">
+          <motion.div
+            initial={{ opacity: 0, x: -28 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="relative z-10 pt-3 lg:pt-1"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,157,63,0.2)] bg-white/88 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-primary shadow-[0_12px_30px_-18px_rgba(13,33,79,0.24)] sm:text-xs">
+              <Sparkles className="h-3.5 w-3.5 text-accent" />
+              {siteProfile.shortName}
+            </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/donate"
-              className="inline-flex items-center gap-2 gradient-accent rounded-full px-7 py-3.5 font-bold text-accent-foreground shadow-glow-orange hover:scale-105 transition"
-            >
-              <Heart className="h-4 w-4 fill-current" /> {t("hero.cta1")}
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 glass rounded-full px-7 py-3.5 font-bold hover:bg-white/20 transition"
-            >
-              <HandHeart className="h-4 w-4" /> {t("hero.cta2")}
-            </Link>
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-bold text-white/90 hover:text-white"
-            >
-              <Target className="h-4 w-4" /> {t("hero.cta3")} <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+            <h1 className="mt-6 max-w-[22ch] font-display text-[2.35rem] font-bold leading-[0.96] tracking-tight text-[#102b62] sm:text-[3.35rem] lg:text-[4.25rem] xl:text-[4.9rem]">
+              <span className="block">Service, dignity,</span>
+              <span className="block">and practical support</span>
+              <span className="block bg-[linear-gradient(135deg,#ffb04e_0%,#ff8f2f_46%,#ff771f_100%)] bg-clip-text text-transparent">
+                for communities
+              </span>
+            </h1>
 
-          <div className="mt-10 flex items-center gap-3">
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setIdx(i)}
-                aria-label={`Slide ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all ${i === idx ? "w-10 bg-accent" : "w-5 bg-white/40"}`}
+            <div className="mt-7 h-[3px] w-40 rounded-full bg-[linear-gradient(90deg,#ff922d_0%,rgba(255,146,45,0.16)_100%)]" />
+
+            <p className="mt-7 max-w-[38rem] text-base leading-8 text-[#223c66]/92 md:text-[1.22rem] md:leading-9">
+              {siteProfile.summary}
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-4">
+              {heroPromiseItems.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center gap-3 rounded-[1.3rem] bg-white/78 px-4 py-3 shadow-[0_20px_36px_-30px_rgba(12,36,89,0.3)] ring-1 ring-[rgba(255,146,45,0.08)] backdrop-blur-sm"
+                >
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-accent shadow-[0_16px_34px_-22px_rgba(12,36,89,0.45)] ring-1 ring-[rgba(255,146,45,0.14)]">
+                    <item.Icon className="h-5 w-5" />
+                  </div>
+                  <span className="text-sm font-semibold leading-6 text-[#162e5d]">
+                    {item.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link
+                to="/donate"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#ffb347_0%,#ff8f2f_46%,#ff771f_100%)] px-8 py-4 text-base font-bold text-accent-foreground shadow-[0_22px_52px_-20px_rgba(255,146,47,0.82)] transition duration-300 hover:scale-[1.02] sm:w-auto"
+              >
+                <Heart className="h-4 w-4 fill-current" />
+                {t("hero.cta1")}
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#173464]/18 bg-white/72 px-8 py-4 text-base font-bold text-[#0c234f] shadow-[0_18px_42px_-26px_rgba(12,36,89,0.35)] transition hover:border-[#173464]/35 hover:bg-white sm:w-auto"
+              >
+                <HandHeart className="h-4 w-4" />
+                {t("hero.cta2")}
+              </Link>
+              <Link
+                to="/about"
+                className="inline-flex items-center justify-center gap-2 px-3 py-4 text-base font-bold text-[#0c234f] transition hover:text-accent sm:px-1"
+              >
+                {t("hero.cta3")}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 28 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.08 }}
+            className="relative z-10 lg:translate-y-0 lg:pb-0"
+          >
+            <div className="relative mx-auto h-[360px] w-full max-w-[760px] overflow-hidden rounded-[2.5rem] border border-white/40 bg-[linear-gradient(180deg,#fff8ec_0%,#fff0dc_14%,#11306f_14%,#0a1f52_100%)] shadow-[0_38px_90px_-42px_rgba(6,18,50,0.68)] sm:h-[470px] lg:h-[590px] xl:h-[620px]">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_14%,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.18)_24%,rgba(255,255,255,0)_52%),radial-gradient(circle_at_84%_36%,rgba(255,147,47,0.26)_0%,rgba(255,147,47,0.08)_18%,rgba(255,147,47,0)_36%)]" />
+              <img
+                src={originalImages.heroRelief}
+                alt="Sevakund community support activity"
+                width={1400}
+                height={1200}
+                className="absolute right-0 top-0 h-full w-full scale-[1.16] object-cover object-[86%_28%]"
               />
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,249,239,0.3)_0%,rgba(255,249,239,0.06)_16%,rgba(11,31,83,0.08)_44%,rgba(11,31,83,0.42)_100%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,252,246,0.74)_0%,rgba(255,252,246,0.18)_16%,rgba(11,31,83,0)_36%,rgba(11,31,83,0.18)_100%)]" />
+              <div className="absolute -bottom-[21%] left-1/2 h-[42%] w-[122%] -translate-x-1/2 rounded-[50%] bg-[#112a66]" />
+              <div className="absolute -bottom-[21.8%] left-1/2 h-[42%] w-[122%] -translate-x-1/2 rounded-[50%] border-t-[8px] border-[#ff922d]" />
+              <div className="absolute -bottom-[11%] right-[-6%] h-48 w-48 rounded-full border border-white/20 bg-white/8 blur-[2px] backdrop-blur-sm" />
+              <div className="absolute bottom-[12%] left-[8%] h-28 w-28 rounded-full border border-white/16" />
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.14, duration: 0.75 }}
+          className="relative z-20 mt-10 grid gap-4 pb-6 sm:grid-cols-2 lg:-mt-12 lg:grid-cols-3 xl:-mt-16 xl:grid-cols-5"
+        >
+          {heroProgramCards.map((card) => (
+            <div
+              key={card.title}
+              className="overflow-hidden rounded-[1.6rem] border border-white/15 bg-white shadow-[0_28px_60px_-34px_rgba(7,22,59,0.6)]"
+            >
+              <div className="relative h-40 overflow-hidden">
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  loading="lazy"
+                  width={700}
+                  height={460}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/48 via-black/10 to-transparent" />
+                <div
+                  className={`absolute left-1/2 top-4 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-gradient-to-br ${card.accentClass} text-white shadow-[0_18px_38px_-18px_rgba(7,22,59,0.7)] ring-4 ring-white`}
+                >
+                  <card.Icon className="h-6 w-6" />
+                </div>
+              </div>
+              <div className="px-4 pb-5 pt-4 text-center">
+                <div className="text-lg font-bold text-[#0d254f]">{card.title}</div>
+                <div className={`mx-auto mt-3 h-[3px] w-10 rounded-full ${card.lineClass}`} />
+              </div>
+            </div>
+          ))}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.75 }}
+          className="relative z-10 mt-2 rounded-t-[2.2rem] bg-[linear-gradient(180deg,#0d255f_0%,#091c49_100%)] px-5 pb-10 pt-8 text-white shadow-[0_30px_80px_-38px_rgba(4,10,28,0.85)] sm:px-6 md:px-8 lg:px-10"
+        >
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {heroImpactStats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`flex items-center gap-4 ${index < heroImpactStats.length - 1 ? "xl:border-r xl:border-white/12 xl:pr-6" : ""}`}
+              >
+                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-[#ff922d]/30 bg-[radial-gradient(circle,rgba(255,146,45,0.18)_0%,rgba(255,146,45,0.04)_66%,transparent_100%)] text-[#ff922d]">
+                  <stat.Icon className="h-7 w-7" />
+                </div>
+                <div>
+                  <div className="font-display text-4xl font-bold leading-none text-white">
+                    <Counter end={stat.value} />
+                  </div>
+                  <div className="mt-2 text-sm font-medium text-white/80">{stat.label}</div>
+                </div>
+              </div>
             ))}
-            <span className="ml-3 text-xs uppercase tracking-widest text-white/70">
-              {t(`hero.slides.${slides[idx].key}` as const)}
-            </span>
           </div>
         </motion.div>
       </div>
@@ -264,7 +394,7 @@ function StatsSection() {
 function AboutPreview() {
   return (
     <section className="py-20 md:py-32">
-      <div className="container-x mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="container-x mx-auto grid max-w-7xl items-center gap-10 md:gap-12 lg:grid-cols-2 lg:gap-20">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -282,7 +412,7 @@ function AboutPreview() {
             and its formal registration details from 2024.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {[
               { t: "Vision", d: siteProfile.vision, Icon: Target },
               { t: "Mission", d: siteProfile.missions[0], Icon: HandHeart },
@@ -310,14 +440,14 @@ function AboutPreview() {
           viewport={{ once: true }}
           className="relative"
         >
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <img
               src={originalImages.health}
               loading="lazy"
               width={1200}
               height={900}
               alt="Healthcare"
-              className="rounded-3xl shadow-elevated h-64 md:h-80 w-full object-cover"
+              className="h-48 w-full rounded-3xl object-cover shadow-elevated sm:h-56 md:h-80"
             />
             <img
               src={originalImages.women}
@@ -325,7 +455,7 @@ function AboutPreview() {
               width={1200}
               height={900}
               alt="Women"
-              className="rounded-3xl shadow-elevated h-48 md:h-60 w-full object-cover mt-12"
+              className="mt-6 h-40 w-full rounded-3xl object-cover shadow-elevated sm:mt-12 sm:h-48 md:h-60"
             />
             <img
               src={originalImages.environment}
@@ -333,7 +463,7 @@ function AboutPreview() {
               width={1200}
               height={900}
               alt="Environment"
-              className="rounded-3xl shadow-elevated h-48 md:h-60 w-full object-cover -mt-4"
+              className="h-40 w-full rounded-3xl object-cover shadow-elevated sm:-mt-4 sm:h-48 md:h-60"
             />
             <img
               src={originalImages.relief}
@@ -341,7 +471,7 @@ function AboutPreview() {
               width={1200}
               height={900}
               alt="Relief"
-              className="rounded-3xl shadow-elevated h-64 md:h-80 w-full object-cover -mt-8"
+              className="h-48 w-full rounded-3xl object-cover shadow-elevated sm:-mt-8 sm:h-56 md:h-80"
             />
           </div>
           <div className="absolute -bottom-6 -left-6 hidden md:block bg-card rounded-2xl p-4 shadow-elevated border border-border">
@@ -422,10 +552,10 @@ function CausesSection() {
 function FounderHighlight() {
   const { t } = useTranslation();
   return (
-    <section className="py-20 md:py-32 relative overflow-hidden">
+    <section className="relative overflow-hidden py-20 md:py-32">
       <div className="absolute inset-0 gradient-dark" />
-      <div className="absolute top-0 left-1/3 w-[40rem] h-[40rem] rounded-full bg-accent/20 blur-3xl pointer-events-none" />
-      <div className="container-x mx-auto max-w-7xl relative grid lg:grid-cols-5 gap-10 lg:gap-16 items-center text-white">
+      <div className="pointer-events-none absolute left-1/3 top-0 h-[22rem] w-[22rem] rounded-full bg-accent/20 blur-3xl md:h-[40rem] md:w-[40rem]" />
+      <div className="container-x relative mx-auto grid max-w-7xl items-center gap-10 text-white lg:grid-cols-5 lg:gap-16">
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -461,7 +591,7 @@ function FounderHighlight() {
           <p className="mt-2 text-white/70 font-semibold">{t("founder.title")}</p>
           <p className="mt-6 text-white/80 leading-relaxed">{t("founder.bio")}</p>
 
-          <div className="mt-8 grid sm:grid-cols-2 gap-3">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {(
               t("founder.awards", { returnObjects: true }) as Array<{
                 y: string;
@@ -495,7 +625,7 @@ function FounderHighlight() {
 
 function DonationCTA() {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#061332_0%,#0b2d76_42%,#0b255f_66%,#1a1d4d_82%,#24183d_100%)] py-20 text-white md:py-28">
+    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#061332_0%,#0b2d76_42%,#0b255f_66%,#1a1d4d_82%,#24183d_100%)] py-16 text-white md:py-24 lg:py-28">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_36%,rgba(45,113,255,0.26)_0%,rgba(45,113,255,0.12)_20%,rgba(45,113,255,0.03)_38%,transparent_58%),radial-gradient(circle_at_84%_56%,rgba(255,120,62,0.42)_0%,rgba(255,120,62,0.18)_18%,rgba(255,120,62,0.06)_32%,transparent_52%),radial-gradient(circle_at_64%_78%,rgba(121,98,255,0.22)_0%,rgba(121,98,255,0.1)_18%,transparent_38%)]" />
         <motion.div
@@ -552,7 +682,7 @@ function DonationCTA() {
       </div>
 
       <div className="container-x relative mx-auto max-w-7xl">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(520px,1fr)] lg:items-center xl:gap-8">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(420px,1fr)] lg:items-center xl:gap-8">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -560,12 +690,12 @@ function DonationCTA() {
             transition={{ duration: 0.7 }}
             className="relative z-10 max-w-2xl"
           >
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/16 bg-white/[0.05] px-5 py-3 text-sm font-semibold text-white/92 shadow-[0_18px_42px_-20px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+            <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-white/16 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold text-white/92 shadow-[0_18px_42px_-20px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:justify-start sm:px-5 sm:py-3 sm:text-sm">
               <ShieldCheck className="h-4 w-4 text-white/90" />
               Trusted • Transparent • Verified
             </div>
 
-            <h2 className="mt-8 font-display text-[3.25rem] font-bold leading-[0.95] tracking-tight sm:text-[4.2rem] lg:text-[5.4rem]">
+            <h2 className="mt-7 font-display text-[2.65rem] font-bold leading-[0.95] tracking-tight sm:text-[3.5rem] lg:mt-8 lg:text-[5.1rem] xl:text-[5.4rem]">
               <span className="block">Support the trust</span>
               <span className="block">with verified</span>
               <span className="block">
@@ -576,21 +706,21 @@ function DonationCTA() {
               </span>
             </h2>
 
-            <p className="mt-7 max-w-xl text-lg leading-9 text-white/82 md:text-[1.45rem]">
+            <p className="mt-6 max-w-xl text-base leading-8 text-white/82 sm:text-lg md:text-[1.3rem] md:leading-9">
               The Sevakund profile includes its bank account, 80G approval, 12A registration,
               NGO Darpan ID, and CSR registration for donor confidence.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
               <Link
                 to="/donate"
-                className="inline-flex items-center gap-3 rounded-full bg-[linear-gradient(135deg,#ffb347_0%,#ff8f2f_46%,#ff771f_100%)] px-9 py-4 text-base font-bold text-accent-foreground shadow-[0_20px_50px_-18px_rgba(255,146,47,0.85)] transition duration-300 hover:scale-[1.02]"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[linear-gradient(135deg,#ffb347_0%,#ff8f2f_46%,#ff771f_100%)] px-7 py-4 text-base font-bold text-accent-foreground shadow-[0_20px_50px_-18px_rgba(255,146,47,0.85)] transition duration-300 hover:scale-[1.02] sm:w-auto sm:px-9"
               >
                 <Heart className="h-4 w-4 fill-current" /> View Donation Details
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 rounded-full border border-white/18 bg-white/[0.06] px-9 py-4 text-base font-bold text-white shadow-[0_20px_48px_-26px_rgba(0,0,0,0.7)] backdrop-blur-xl transition duration-300 hover:bg-white/[0.1]"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-full border border-white/18 bg-white/[0.06] px-7 py-4 text-base font-bold text-white shadow-[0_20px_48px_-26px_rgba(0,0,0,0.7)] backdrop-blur-xl transition duration-300 hover:bg-white/[0.1] sm:w-auto sm:px-9"
               >
                 Contact the Trust <ArrowRight className="h-4 w-4" />
               </Link>
@@ -750,34 +880,34 @@ function TestimonialsSection() {
 
 function GalleryPreview() {
   return (
-    <section className="py-20 md:py-32">
-      <div className="container-x mx-auto max-w-7xl">
+      <section className="py-20 md:py-32">
+        <div className="container-x mx-auto max-w-7xl">
         <SectionHeader
           eyebrow="Moments from the field"
           title="Gallery"
           subtitle="A curated set of Sevakund photos arranged for a cleaner, more balanced preview."
         />
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
           <HomepageGalleryCard
             image={homepageGalleryImages[0]}
-            className="md:col-span-5 h-[320px] md:h-[500px]"
+            className="h-[260px] sm:h-[320px] md:col-span-5 md:h-[500px]"
           />
-          <div className="md:col-span-7 grid sm:grid-cols-2 gap-4 md:gap-5">
+          <div className="grid gap-4 sm:grid-cols-2 md:col-span-7 md:gap-5">
             {homepageGalleryImages.slice(1, 4).map((image, index) => (
               <HomepageGalleryCard
                 key={image.fileName}
                 image={image}
-                className={`h-[220px] md:h-[237px] ${index === 2 ? "sm:col-span-2" : ""}`}
+                className={`h-[210px] sm:h-[220px] md:h-[237px] ${index === 2 ? "sm:col-span-2" : ""}`}
               />
             ))}
           </div>
         </div>
-        <div className="mt-5 grid sm:grid-cols-2 gap-4 md:gap-5">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 md:gap-5">
           {homepageGalleryImages.slice(4).map((image) => (
             <HomepageGalleryCard
               key={image.fileName}
               image={image}
-              className="h-[220px] md:h-[237px]"
+              className="h-[210px] sm:h-[220px] md:h-[237px]"
             />
           ))}
         </div>

@@ -55,12 +55,12 @@ export default function FounderPage() {
       />
 
       <section className="py-20 md:py-28">
-        <div className="container-x mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-5">
+        <div className="container-x mx-auto grid max-w-7xl items-start gap-10 md:gap-12 xl:grid-cols-5">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="sticky top-24 lg:col-span-2"
+            className="xl:sticky xl:top-24 xl:col-span-2"
           >
             <div className="relative">
               <div className="absolute -inset-4 rounded-3xl gradient-gold opacity-40 blur-2xl" />
@@ -77,19 +77,19 @@ export default function FounderPage() {
                 Quick Facts
               </div>
               <ul className="mt-3 space-y-2 text-sm">
-                <li className="flex justify-between">
+                <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
                   <span className="text-muted-foreground">Role</span>
                   <span className="font-bold">Founder & Chairman</span>
                 </li>
-                <li className="flex justify-between">
+                <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
                   <span className="text-muted-foreground">Profession</span>
                   <span className="font-bold">Engineer</span>
                 </li>
-                <li className="flex justify-between">
+                <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
                   <span className="text-muted-foreground">Awards</span>
                   <span className="font-bold">{awards.length}+</span>
                 </li>
-                <li className="flex justify-between">
+                <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
                   <span className="text-muted-foreground">Years of Service</span>
                   <span className="font-bold">40+</span>
                 </li>
@@ -97,7 +97,7 @@ export default function FounderPage() {
             </div>
           </motion.div>
 
-          <div className="lg:col-span-3">
+          <div className="xl:col-span-3">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -106,7 +106,9 @@ export default function FounderPage() {
               <div className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">
                 {t("founder.bioTitle")}
               </div>
-              <h2 className="font-display text-3xl font-bold md:text-4xl">{t("founder.intro")}</h2>
+              <h2 className="font-display text-2xl font-bold sm:text-3xl md:text-4xl">
+                {t("founder.intro")}
+              </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
                 {t("founder.bio")}
               </p>
@@ -116,7 +118,7 @@ export default function FounderPage() {
               <h3 className="mb-6 flex items-center gap-2 font-display text-2xl font-bold">
                 <Sparkles className="h-5 w-5 text-accent" /> {t("founder.journeyTitle")}
               </h3>
-              <div className="relative space-y-6 border-l-2 border-dashed border-border pl-8">
+              <div className="relative space-y-6 border-l-2 border-dashed border-border pl-6 sm:pl-8">
                 {timeline.map((milestone, index) => (
                   <motion.div
                     key={milestone.y + milestone.t}
@@ -126,7 +128,7 @@ export default function FounderPage() {
                     transition={{ delay: index * 0.05 }}
                     className="relative"
                   >
-                    <div className="absolute -left-[2.4rem] top-1 h-4 w-4 rounded-full ring-4 ring-background gradient-accent" />
+                    <div className="absolute -left-[1.65rem] top-1 h-4 w-4 rounded-full ring-4 ring-background gradient-accent sm:-left-[2.4rem]" />
                     <div className="text-xs font-mono font-bold text-accent">{milestone.y}</div>
                     <div className="mt-0.5 font-display text-lg font-bold">{milestone.t}</div>
                     <p className="mt-1 text-sm text-muted-foreground">{milestone.d}</p>
@@ -147,14 +149,14 @@ export default function FounderPage() {
       >
         <div className="pointer-events-none absolute inset-0">
           <div
-            className="absolute left-1/2 top-24 h-56 w-[42rem] -translate-x-1/2 rounded-full blur-3xl"
+            className="absolute left-1/2 top-24 h-48 w-[20rem] -translate-x-1/2 rounded-full blur-3xl md:h-56 md:w-[42rem]"
             style={{
               background:
                 "radial-gradient(circle, oklch(0.84 0.12 70 / 0.28) 0%, oklch(1 0 0 / 0) 72%)",
             }}
           />
           <div
-            className="absolute bottom-16 left-1/2 h-48 w-[34rem] -translate-x-1/2 rounded-full blur-3xl"
+            className="absolute bottom-16 left-1/2 h-40 w-[18rem] -translate-x-1/2 rounded-full blur-3xl md:h-48 md:w-[34rem]"
             style={{
               background:
                 "radial-gradient(circle, oklch(0.8 0.15 60 / 0.18) 0%, oklch(1 0 0 / 0) 72%)",
@@ -239,7 +241,7 @@ export default function FounderPage() {
             </motion.div>
           </div>
 
-          <div className="mx-auto mt-16 grid max-w-5xl gap-6 md:grid-cols-2 md:gap-7">
+          <div className="mx-auto mt-16 grid max-w-5xl gap-5 md:grid-cols-2 md:gap-7">
             {awards.map((award, index) => (
               <motion.article
                 key={award.t}
@@ -247,7 +249,7 @@ export default function FounderPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className="group relative h-[16.25rem] overflow-hidden rounded-[2rem] border border-accent/20 bg-white/95 shadow-[0_24px_60px_-26px_oklch(0.72_0.19_45/0.5)] backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_32px_75px_-24px_oklch(0.72_0.19_45/0.58)] md:h-[17.25rem]"
+                className="group relative min-h-[21rem] overflow-hidden rounded-[2rem] border border-accent/20 bg-white/95 shadow-[0_24px_60px_-26px_oklch(0.72_0.19_45/0.5)] backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_32px_75px_-24px_oklch(0.72_0.19_45/0.58)] md:h-[17.25rem]"
               >
                 <div
                   className="absolute inset-0"
@@ -264,19 +266,19 @@ export default function FounderPage() {
                   />
                 </div>
                 <LaurelDecoration className="absolute -right-4 bottom-3 hidden scale-[0.7] opacity-30 md:block" />
-                <div className="absolute inset-x-7 bottom-7 z-10 flex items-center gap-5 md:inset-x-8 md:bottom-8 md:gap-6">
-                  <div className="relative flex h-[5.5rem] w-[5.5rem] shrink-0 items-center justify-center md:h-24 md:w-24">
+                <div className="absolute inset-x-5 bottom-5 z-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5 md:inset-x-8 md:bottom-8 md:gap-6">
+                  <div className="relative flex h-20 w-20 shrink-0 items-center justify-center md:h-24 md:w-24">
                     <div className="absolute inset-0 rounded-full bg-white shadow-[0_16px_32px_-16px_oklch(0.72_0.19_45/0.55)] ring-1 ring-accent/20" />
-                    <div className="relative grid h-16 w-16 place-items-center rounded-full text-white shadow-glow-orange gradient-accent">
+                    <div className="relative grid h-14 w-14 place-items-center rounded-full text-white shadow-glow-orange gradient-accent md:h-16 md:w-16">
                       <Award className="h-8 w-8" />
                     </div>
                   </div>
                   <div className="min-w-0 max-w-[17rem] md:max-w-[18rem]">
-                    <h3 className="font-display text-2xl font-bold leading-[1.15] text-foreground md:text-[2rem]">
+                    <h3 className="font-display text-xl font-bold leading-[1.15] text-foreground sm:text-2xl md:text-[2rem]">
                       {award.t}
                     </h3>
                     <div className="mt-3 h-1 w-10 rounded-full bg-accent/80" />
-                    <p className="mt-4 max-w-[14rem] text-base leading-relaxed text-muted-foreground">
+                    <p className="mt-4 max-w-[15rem] text-sm leading-relaxed text-muted-foreground sm:text-base">
                       {award.d}
                     </p>
                     <span className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-accent transition group-hover:gap-3">
