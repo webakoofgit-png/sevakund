@@ -1,3 +1,4 @@
+import { useCopy } from "@/lib/copy";
 import { motion } from "framer-motion";
 import {
   Target,
@@ -10,42 +11,21 @@ import {
   Leaf,
 } from "lucide-react";
 import { PageHero } from "@/components/Breadcrumb";
+import { Link } from "@/components/AppLink";
 import { SectionHeader } from "@/components/SectionHeader";
 import { originalImages } from "@/lib/original-images";
 import { siteProfile, trustFactCards } from "@/lib/site-profile";
 
-const createFileRoute = (_path: string) => (config: unknown) => config;
-
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us - Dr. A.G.S.S.T Trust" },
-      {
-        name: "description",
-        content:
-          "Learn about Sevakund's trust profile, mission, focus areas, and official details.",
-      },
-      { property: "og:title", content: "About Dr. A.G.S.S.T Trust" },
-      {
-        property: "og:description",
-        content: "Vision, mission, focus areas, and trust facts from the Sevakund profile.",
-      },
-      { property: "og:url", content: "/about" },
-    ],
-    links: [{ rel: "canonical", href: "/about" }],
-  }),
-  component: AboutPage,
-});
-
 export default function AboutPage() {
+  const { copy } = useCopy();
   const pillarIcons = [Stethoscope, GraduationCap, Users, Leaf];
 
   return (
     <>
       <PageHero
-        title="About the Trust"
-        subtitle={siteProfile.summary}
-        breadcrumb="About"
+        title={copy("About the Trust")}
+        subtitle={copy(siteProfile.summary)}
+        breadcrumb={copy("About")}
         image={originalImages.about}
       />
 
@@ -55,12 +35,12 @@ export default function AboutPage() {
             { t: "Vision", d: siteProfile.vision, Icon: Target },
             {
               t: "Mission",
-              d: siteProfile.missions.join(" "),
+              d: siteProfile.missions.map((message) => copy(message)).join(" "),
               Icon: HandHeart,
             },
             {
               t: "Values",
-              d: siteProfile.values.join(" / "),
+              d: siteProfile.values.map((value) => copy(value)).join(" / "),
               Icon: ShieldCheck,
             },
           ].map((v, i) => (
@@ -75,8 +55,8 @@ export default function AboutPage() {
               <div className="h-12 w-12 rounded-2xl gradient-primary grid place-items-center text-white shadow-glow-blue">
                 <v.Icon className="h-6 w-6" />
               </div>
-              <h3 className="mt-5 font-display text-2xl font-bold">{v.t}</h3>
-              <p className="mt-3 text-muted-foreground leading-relaxed">{v.d}</p>
+              <h3 className="mt-5 font-display text-2xl font-bold">{copy(v.t)}</h3>
+              <p className="mt-3 text-muted-foreground leading-relaxed">{copy(v.d)}</p>
             </motion.div>
           ))}
         </div>
@@ -85,9 +65,9 @@ export default function AboutPage() {
       <section className="bg-secondary py-20 md:py-28">
         <div className="container-x mx-auto max-w-7xl">
           <SectionHeader
-            eyebrow="Focus Areas"
-            title="What Sevakund works on"
-            subtitle="These six focus areas are listed in the trust profile."
+            eyebrow={copy("Focus Areas")}
+            title={copy("What Sevakund works on")}
+            subtitle={copy("These six focus areas are listed in the trust profile.")}
           />
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {siteProfile.focusAreas.map((p, i) => {
@@ -104,8 +84,8 @@ export default function AboutPage() {
                   <div className="h-14 w-14 mx-auto rounded-full gradient-accent grid place-items-center text-white">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <h4 className="mt-4 font-display text-lg font-bold">{p.title}</h4>
-                  <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
+                  <h4 className="mt-4 font-display text-lg font-bold">{copy(p.title)}</h4>
+                  <p className="mt-2 text-sm text-muted-foreground">{copy(p.description)}</p>
                 </motion.div>
               );
             })}
@@ -120,7 +100,7 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             src={originalImages.about}
-            alt="Trust field work"
+            alt={copy("Trust field work")}
             width={1200}
             height={900}
             loading="lazy"
@@ -132,30 +112,78 @@ export default function AboutPage() {
             viewport={{ once: true }}
           >
             <div className="text-xs font-bold uppercase tracking-[0.18em] text-accent mb-3">
-              Trust Fact Sheet
+              {copy("Trust Fact Sheet")}
             </div>
             <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight">
-              Profile details from the Sevakund document
+              {siteProfile.name}
             </h2>
+            <p lang="mr" className="mt-2 text-lg text-muted-foreground">
+              {siteProfile.marathiName}
+            </p>
             <p className="mt-5 text-muted-foreground leading-relaxed text-base md:text-lg">
-              {siteProfile.name} was established in {siteProfile.yearEstablished} and formally
-              registered on {siteProfile.registrationDate}. The profile lists{" "}
-              {siteProfile.boardMembers} board members and outlines a service model rooted in
-              dignity, social justice, and environmental care.
+              {copy("{{name}} was established in {{year}} and formally registered on {{date}}. The profile lists {{count}} board members and outlines a service model rooted in dignity, social justice, and environmental care.", { name: siteProfile.name, year: siteProfile.yearEstablished, date: copy(siteProfile.registrationDate), count: siteProfile.boardMembers })}
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {trustFactCards.map((s) => (
                 <div key={s.label} className="p-4 rounded-2xl bg-secondary border border-border">
                   <div className="text-xs text-muted-foreground uppercase tracking-wide">
-                    {s.label}
+                    {copy(s.label)}
                   </div>
                   <div className="mt-2 font-display text-xl font-bold text-gradient-primary">
-                    {s.value}
+                    {copy(s.value)}
                   </div>
                 </div>
               ))}
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="bg-secondary py-16 md:py-24">
+        <div className="container-x mx-auto max-w-7xl">
+          <SectionHeader title={copy("Our objectives")} />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {siteProfile.aims.map(([title, description]) => (
+              <div key={title} className="rounded-2xl border border-border bg-card p-5">
+                <h3 className="font-display text-xl font-bold">{copy(title)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy(description)}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {[
+              { title: "Core competencies", items: siteProfile.coreCompetencies },
+              { title: "Our pillars", items: siteProfile.pillars },
+            ].map(({ title, items }) => (
+              <div key={title} className="rounded-2xl border border-border bg-card p-6">
+                <h3 className="font-display text-2xl font-bold">{copy(title)}</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
+                  {items.map((item) => <li key={item}>{copy(item)}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <div className="container-x mx-auto max-w-7xl">
+          <SectionHeader
+            title={copy("Trust registration and tax records")}
+            subtitle={copy("The 2024 profile lists these registration and tax records. The trust was registered in Thane under the Mumbai Public Trusts Act, 1950.")}
+          />
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {siteProfile.registrations.map(({ label, value, date }) => (
+              <div key={label} className="rounded-2xl border border-border bg-card p-5">
+                <dt className="font-semibold">{copy(label)}</dt>
+                <dd className="mt-2 break-words text-muted-foreground">{value}</dd>
+                <dd className="mt-1 text-sm text-muted-foreground">{copy(date)}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link to="/donate" className="mt-6 inline-block font-semibold text-primary underline">
+            {copy("View tax approval and donation receipt details")}
+          </Link>
         </div>
       </section>
     </>

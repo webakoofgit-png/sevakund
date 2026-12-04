@@ -1,0 +1,44 @@
+{
+  "/": {
+    "title": "Dr. A.G.S.S.T Trust - Sevakund",
+    "description": "Explore Sevakund's official trust profile, focus areas, registrations, and donation details.",
+    "socialTitle": "Dr. A.G.S.S.T Trust - Sevakund",
+    "socialDescription": "Health, education, women's empowerment, watershed rehabilitation, and WASH."
+  },
+  "/about": {
+    "title": "About Us - Dr. A.G.S.S.T Trust",
+    "description": "Learn about Sevakund's trust profile, mission, focus areas, and official details.",
+    "socialTitle": "About Dr. A.G.S.S.T Trust",
+    "socialDescription": "Vision, mission, focus areas, and trust facts from the Sevakund profile."
+  },
+  "/founder": {
+    "title": "Founder - Dr. Anilkumar Baliram Gaikwad",
+    "description": "The journey, awards and contributions of Dr. Anilkumar Baliram Gaikwad - engineer, public servant and founder of the Trust.",
+    "socialTitle": "Dr. Anilkumar Baliram Gaikwad - Founder",
+    "socialDescription": "Engineer | Public Servant | Social Reformer"
+  },
+  "/activities": {
+    "title": "Our Activities - Dr. A.G.S.S.T Trust",
+    "description": "Education support, healthcare, relief work, and community development activities undertaken by Sevakund.",
+    "socialTitle": "Our Activities",
+    "socialDescription": "Programs across districts in Maharashtra."
+  },
+  "/gallery": {
+    "title": "Gallery - Dr. A.G.S.S.T Trust",
+    "description": "A curated photo gallery of Sevakund's field work, education support, outreach, and media moments.",
+    "socialTitle": "Gallery - Dr. A.G.S.S.T Trust",
+    "socialDescription": "Field moments, ceremonies, outreach, and media highlights."
+  },
+  "/donate": {
+    "title": "Donate - Dr. A.G.S.S.T Trust",
+    "description": "Support Sevakund through direct bank transfer using the official account details from the trust profile.",
+    "socialTitle": "Donate to Dr. A.G.S.S.T Trust",
+    "socialDescription": "Official bank details and 80G, 12A, NGO Darpan, and CSR information."
+  },
+  "/contact": {
+    "title": "Contact - Dr. A.G.S.S.T Trust",
+    "description": "Get in touch with the Sevakund trust office in Warje, Pune.",
+    "socialTitle": "Contact Us",
+    "socialDescription": "Reach our team in Pune, Maharashtra."
+  }
+}

@@ -1,6 +1,7 @@
+import { useLocalizedValidation } from "@/lib/form-validation";
+import { useCopy } from "@/lib/copy";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
 import {
   Heart,
   Check,
@@ -11,34 +12,12 @@ import {
   MapPin,
 } from "lucide-react";
 import { PageHero } from "@/components/Breadcrumb";
+import { Link } from "@/components/AppLink";
 import { originalImages } from "@/lib/original-images";
 import { complianceCards, siteProfile } from "@/lib/site-profile";
 
-const createFileRoute = (_path: string) => (config: unknown) => config;
-
-export const Route = createFileRoute("/donate")({
-  head: () => ({
-    meta: [
-      { title: "Donate - Dr. A.G.S.S.T Trust" },
-      {
-        name: "description",
-        content:
-          "Support Sevakund through direct bank transfer using the official account details from the trust profile.",
-      },
-      { property: "og:title", content: "Donate to Dr. A.G.S.S.T Trust" },
-      {
-        property: "og:description",
-        content: "Official bank details and 80G, 12A, NGO Darpan, and CSR information.",
-      },
-      { property: "og:url", content: "/donate" },
-    ],
-    links: [{ rel: "canonical", href: "/donate" }],
-  }),
-  component: DonatePage,
-});
-
 export default function DonatePage() {
-  const { t } = useTranslation();
+  const { copy, t } = useCopy();
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -60,8 +39,8 @@ export default function DonatePage() {
   return (
     <>
       <PageHero
-        title="Make a Donation"
-        subtitle="Support Sevakund through direct bank transfer and share your donor details for receipt support. The trust profile shows 80G and 12A approvals dated 24 February 2024."
+        title={copy("Make a Donation")}
+        subtitle={copy("Support Sevakund through direct bank transfer and share your donor details for receipt support. The trust profile shows 80G and 12A approvals dated 24 February 2024.")}
         breadcrumb={t("nav.donate")}
         image={originalImages.donate}
       />
@@ -77,14 +56,12 @@ export default function DonatePage() {
               <div className="h-16 w-16 mx-auto rounded-full gradient-accent grid place-items-center shadow-glow-orange">
                 <Check className="h-8 w-8 text-accent-foreground" />
               </div>
-              <h2 className="mt-6 font-display text-3xl md:text-4xl font-bold">Thank you</h2>
+              <h2 className="mt-6 font-display text-3xl md:text-4xl font-bold">{copy("Thank you")}</h2>
               <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
-                Your donor details have been noted in this website demo. Please share your bank
-                transfer reference directly with the trust team at {siteProfile.email} or{" "}
-                {siteProfile.primaryPhone} to help them issue the receipt smoothly.
+                {copy("Your donor details have been noted in this website demo. Please share your bank transfer reference directly with the trust team at {{email}} or {{phone}} to help them issue the receipt smoothly.", { email: siteProfile.email, phone: siteProfile.primaryPhone })}
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                80G approval: AAETD6438KF20241. 12A registration: AAETD6438KE20231.
+                {copy("80G approval: AAETD6438KF20241. 12A registration: AAETD6438KE20231.")}
               </p>
               <button
                 onClick={() => {
@@ -101,7 +78,7 @@ export default function DonatePage() {
                 }}
                 className="mt-8 inline-flex rounded-full gradient-primary text-primary-foreground px-6 py-3 font-bold"
               >
-                Share more details
+                {copy("Share more details")}
               </button>
             </motion.div>
           ) : (
@@ -111,7 +88,7 @@ export default function DonatePage() {
                   <div className="flex items-center gap-2 text-accent">
                     <Landmark className="h-5 w-5" />
                     <h2 className="font-display text-2xl font-bold text-foreground">
-                      Official Bank Details
+                      {copy("Official Bank Details")}
                     </h2>
                   </div>
                   <div className="mt-5 space-y-4 text-sm">
@@ -128,7 +105,7 @@ export default function DonatePage() {
                         className="rounded-2xl border border-border bg-secondary px-4 py-3"
                       >
                         <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-                          {label}
+                          {copy(label)}
                         </div>
                         <div className="mt-1 break-words font-semibold text-foreground">
                           {value}
@@ -142,7 +119,7 @@ export default function DonatePage() {
                   <div className="flex items-center gap-2 text-primary">
                     <ShieldCheck className="h-5 w-5" />
                     <h3 className="font-display text-2xl font-bold text-foreground">
-                      Registration and Tax Details
+                      {copy("Registration and Tax Details")}
                     </h3>
                   </div>
                   <div className="mt-5 space-y-3">
@@ -152,15 +129,18 @@ export default function DonatePage() {
                         className="rounded-2xl border border-border bg-secondary px-4 py-3"
                       >
                         <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-                          {item.title}
+                          {copy(item.title)}
                         </div>
                         <div className="mt-1 break-words font-semibold text-foreground">
                           {item.value}
                         </div>
-                        <div className="mt-1 text-xs text-muted-foreground">{item.detail}</div>
+                        <div className="mt-1 text-xs text-muted-foreground">{copy(item.detail)}</div>
                       </div>
                     ))}
                   </div>
+                  <Link to="/about" className="mt-4 inline-block text-sm font-semibold text-primary underline">
+                    {copy("View all trust registration records")}
+                  </Link>
                 </div>
               </div>
 
@@ -168,22 +148,25 @@ export default function DonatePage() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Heart className="h-5 w-5 text-accent fill-current" />
-                    <h2 className="font-display text-2xl font-bold">Donor Details</h2>
+                    <h2 className="font-display text-2xl font-bold">{copy("Donor Details")}</h2>
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    Use this form after making a bank transfer so the trust team can follow up on
-                    your donation and receipt support.
+                    {copy("For a donation receipt, email your bank transfer reference to")}{" "}
+                    <a href={`mailto:${siteProfile.email}`} className="font-semibold underline">
+                      {siteProfile.email}
+                    </a>
+                    {" "}{copy("and ask the trust team which donor details they need.")}
                   </p>
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <Field
-                      label="Full name"
+                      label={copy("Full name")}
                       value={form.name}
                       onChange={(v) => setForm({ ...form, name: v })}
                       required
                     />
                     <Field
-                      label="Mobile number"
+                      label={copy("Mobile number")}
                       value={form.mobile}
                       onChange={(v) => setForm({ ...form, mobile: v })}
                       type="tel"
@@ -191,35 +174,35 @@ export default function DonatePage() {
                       required
                     />
                     <Field
-                      label="Email"
+                      label={copy("Email")}
                       value={form.email}
                       onChange={(v) => setForm({ ...form, email: v })}
                       type="email"
                       required
                     />
                     <Field
-                      label="PAN for receipt"
+                      label={copy("PAN for receipt")}
                       value={form.pan}
                       onChange={(v) => setForm({ ...form, pan: v.toUpperCase() })}
                       pattern="[A-Z]{5}[0-9]{4}[A-Z]"
                     />
                   </div>
                   <Field
-                    label="Address"
+                    label={copy("Address")}
                     value={form.address}
                     onChange={(v) => setForm({ ...form, address: v })}
                     required
                   />
                   <div className="grid sm:grid-cols-2 gap-4">
                     <Field
-                      label="Donation amount"
+                      label={copy("Donation amount")}
                       type="number"
                       value={form.amount}
                       onChange={(v) => setForm({ ...form, amount: v })}
                       required
                     />
                     <Field
-                      label="Bank transfer reference"
+                      label={copy("Bank transfer reference")}
                       value={form.reference}
                       onChange={(v) => setForm({ ...form, reference: v })}
                       required
@@ -232,17 +215,16 @@ export default function DonatePage() {
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full gradient-accent py-4 text-base font-bold text-accent-foreground shadow-glow-orange transition hover:scale-[1.01]"
                     >
                       <Heart className="h-4 w-4 fill-current" />
-                      Share Donation Details
+                      {copy("Share Donation Details")}
                     </button>
                     <div className="mt-4 grid gap-3 text-xs text-muted-foreground sm:grid-cols-2">
                       <div className="rounded-2xl border border-border bg-secondary px-4 py-3 flex gap-2">
                         <ReceiptText className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                        80G and 12A details are shown above for receipt and compliance support.
+                        {copy("80G and 12A details are shown above for receipt and compliance support.")}
                       </div>
                       <div className="rounded-2xl border border-border bg-secondary px-4 py-3 flex gap-2">
                         <Mail className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                        For urgent receipt help, email {siteProfile.email} or call{" "}
-                        {siteProfile.primaryPhone}.
+                        {copy("For urgent receipt help, email {{email}} or call {{phone}}", { email: siteProfile.email, phone: siteProfile.primaryPhone })}.
                       </div>
                     </div>
                   </div>
@@ -255,7 +237,7 @@ export default function DonatePage() {
                     </div>
                     <div>
                       <h3 className="font-display text-xl font-bold text-foreground">
-                        Visit the Trust Office
+                        {copy("Visit the Trust Office")}
                       </h3>
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                         {siteProfile.addressShort}
@@ -263,7 +245,7 @@ export default function DonatePage() {
                     </div>
                   </div>
                   <iframe
-                    title="Trust Office Location"
+                    title={copy("Trust Office Location")}
                     src={`https://www.google.com/maps?q=${encodeURIComponent(siteProfile.mapQuery)}&output=embed`}
                     className="h-[280px] w-full sm:h-[320px] md:h-full md:min-h-[340px]"
                     loading="lazy"
@@ -294,12 +276,14 @@ function Field({
   required?: boolean;
   pattern?: string;
 }) {
+  const validation = useLocalizedValidation();
   return (
     <label className="block">
       <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
         {label}
       </span>
       <input
+        {...validation}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}

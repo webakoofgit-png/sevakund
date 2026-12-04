@@ -1,15 +1,19 @@
 {
   "name": "sevakund-website",
   "private": true,
-  "sideEffects": ["*.css", "src/lib/i18n.ts"],
+  "sideEffects": [
+    "*.css",
+    "src/lib/i18n.ts"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "build": "vite build && node scripts/prerender.mjs",
+    "build:dev": "vite build --mode development && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "locales:extract": "node scripts/extract-locales.mjs"
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.25.5",

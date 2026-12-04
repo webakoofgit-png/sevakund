@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { useCopy } from "@/lib/copy";
+
 export function Counter({
   end,
   duration = 2000,
@@ -9,6 +11,7 @@ export function Counter({
   duration?: number;
   suffix?: string;
 }) {
+  const { language } = useCopy();
   const [val, setVal] = useState(0);
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
@@ -37,9 +40,11 @@ export function Counter({
     return () => io.disconnect();
   }, [end, duration, started]);
 
+  const numberLocale = language === "en" ? "en-IN" : language;
+
   return (
-    <span ref={ref}>
-      {val.toLocaleString("en-IN")}
+    <span ref={ref} aria-label={end.toLocaleString(numberLocale) + suffix}>
+      {val.toLocaleString(numberLocale)}
       {suffix}
     </span>
   );

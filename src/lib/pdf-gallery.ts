@@ -1,3 +1,7 @@
+import activitiesPage18 from "@/assets/pdf-original-hd/sevakund/sevakund-page-18.jpg";
+import activitiesPage19 from "@/assets/pdf-original-hd/sevakund/sevakund-page-19.jpg";
+import mediaPage20 from "@/assets/pdf-original-hd/sevakund/sevakund-page-20.jpg";
+import mediaPage21 from "@/assets/pdf-original-hd/sevakund/sevakund-page-21.jpg";
 import { curatedGalleryImages } from "@/lib/original-images";
 
 export type GalleryImage = (typeof curatedGalleryImages)[number] & {
@@ -40,3 +44,10 @@ export const galleryMediaImages: GalleryImage[] = [
 
 export const pdfGalleryImages = [...galleryFieldImages, ...galleryMediaImages];
 export const galleryHeroImage = galleryFieldImages[0]?.src ?? galleryMediaImages[0]?.src;
+
+export const profileGalleryPages = [
+  { src: activitiesPage18, title: "Trust activities, page 18" },
+  { src: activitiesPage19, title: "Trust activities, page 19" },
+  { src: mediaPage20, title: "Newspaper coverage, page 20" },
+  { src: mediaPage21, title: "Newspaper coverage, page 21" },
+];

@@ -1,3 +1,4 @@
+import { useCopy } from "@/lib/copy";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import {
@@ -27,29 +28,6 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { homepageGalleryImages, type GalleryImage } from "@/lib/pdf-gallery";
 import { originalImages } from "@/lib/original-images";
 import { siteProfile } from "@/lib/site-profile";
-
-const createFileRoute = (_path: string) => (config: unknown) => config;
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Dr. A.G.S.S.T Trust - Sevakund" },
-      {
-        name: "description",
-        content:
-          "Explore Sevakund's official trust profile, focus areas, registrations, and donation details.",
-      },
-      { property: "og:title", content: "Dr. A.G.S.S.T Trust - Sevakund" },
-      {
-        property: "og:description",
-        content: "Health, education, women's empowerment, watershed rehabilitation, and WASH.",
-      },
-      { property: "og:url", content: "/" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-  }),
-  component: HomePage,
-});
 
 export default function HomePage() {
   return (
@@ -181,7 +159,7 @@ const donationSparkles = [
 ] as const;
 
 function HeroSection() {
-  const { t } = useTranslation();
+  const { copy, t } = useCopy();
 
   return (
     <section className="relative overflow-hidden bg-[#08163a] pt-10 md:pt-12 lg:pt-16">
@@ -208,17 +186,17 @@ function HeroSection() {
             </div>
 
             <h1 className="mt-6 max-w-[22ch] font-display text-[2.35rem] font-bold leading-[0.96] tracking-tight text-[#102b62] sm:text-[3.35rem] lg:text-[4.25rem] xl:text-[4.9rem]">
-              <span className="block">Service, dignity,</span>
-              <span className="block">and practical support</span>
+              <span className="block">{copy("Service, dignity,")}</span>
+              <span className="block">{copy("and practical support")}</span>
               <span className="block bg-[linear-gradient(135deg,#ffb04e_0%,#ff8f2f_46%,#ff771f_100%)] bg-clip-text text-transparent">
-                for communities
+                {copy("for communities")}
               </span>
             </h1>
 
             <div className="mt-7 h-[3px] w-40 rounded-full bg-[linear-gradient(90deg,#ff922d_0%,rgba(255,146,45,0.16)_100%)]" />
 
             <p className="mt-7 max-w-[38rem] text-base leading-8 text-[#223c66]/92 md:text-[1.22rem] md:leading-9">
-              {siteProfile.summary}
+              {copy(siteProfile.summary)}
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-4">
@@ -231,7 +209,7 @@ function HeroSection() {
                     <item.Icon className="h-5 w-5" />
                   </div>
                   <span className="text-sm font-semibold leading-6 text-[#162e5d]">
-                    {item.label}
+                    {copy(item.label)}
                   </span>
                 </div>
               ))}
@@ -272,7 +250,7 @@ function HeroSection() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_14%,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.18)_24%,rgba(255,255,255,0)_52%),radial-gradient(circle_at_84%_36%,rgba(255,147,47,0.26)_0%,rgba(255,147,47,0.08)_18%,rgba(255,147,47,0)_36%)]" />
               <img
                 src={originalImages.heroRelief}
-                alt="Sevakund community support activity"
+                alt={copy("Sevakund community support activity")}
                 width={1400}
                 height={1200}
                 className="absolute right-0 top-0 h-full w-full scale-[1.16] object-cover object-[86%_28%]"
@@ -301,7 +279,7 @@ function HeroSection() {
               <div className="relative h-40 overflow-hidden">
                 <img
                   src={card.image}
-                  alt={card.title}
+                  alt={copy(card.title)}
                   loading="lazy"
                   width={700}
                   height={460}
@@ -315,7 +293,7 @@ function HeroSection() {
                 </div>
               </div>
               <div className="px-4 pb-5 pt-4 text-center">
-                <div className="text-lg font-bold text-[#0d254f]">{card.title}</div>
+                <div className="text-lg font-bold text-[#0d254f]">{copy(card.title)}</div>
                 <div className={`mx-auto mt-3 h-[3px] w-10 rounded-full ${card.lineClass}`} />
               </div>
             </div>
@@ -328,11 +306,11 @@ function HeroSection() {
           transition={{ delay: 0.2, duration: 0.75 }}
           className="relative z-10 mt-2 rounded-t-[2.2rem] bg-[linear-gradient(180deg,#0d255f_0%,#091c49_100%)] px-5 pb-10 pt-8 text-white shadow-[0_30px_80px_-38px_rgba(4,10,28,0.85)] sm:px-6 md:px-8 lg:px-10"
         >
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {heroImpactStats.map((stat, index) => (
               <div
                 key={stat.label}
-                className={`flex items-center gap-4 ${index < heroImpactStats.length - 1 ? "xl:border-r xl:border-white/12 xl:pr-6" : ""}`}
+                className={`flex items-center gap-4 ${index < heroImpactStats.length - 1 ? "lg:border-r lg:border-white/12 lg:pr-4 xl:pr-6" : ""}`}
               >
                 <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-[#ff922d]/30 bg-[radial-gradient(circle,rgba(255,146,45,0.18)_0%,rgba(255,146,45,0.04)_66%,transparent_100%)] text-[#ff922d]">
                   <stat.Icon className="h-7 w-7" />
@@ -341,7 +319,7 @@ function HeroSection() {
                   <div className="font-display text-4xl font-bold leading-none text-white">
                     <Counter end={stat.value} />
                   </div>
-                  <div className="mt-2 text-sm font-medium text-white/80">{stat.label}</div>
+                  <div className="mt-2 text-sm font-medium text-white/80">{copy(stat.label)}</div>
                 </div>
               </div>
             ))}
@@ -353,6 +331,7 @@ function HeroSection() {
 }
 
 function StatsSection() {
+  const { copy } = useCopy();
   const stats = [
     { end: siteProfile.yearEstablished, suffix: "", label: "Established" },
     { end: siteProfile.boardMembers, suffix: "", label: "Board Members" },
@@ -364,8 +343,8 @@ function StatsSection() {
     <section className="py-16 md:py-24 bg-cream relative">
       <div className="container-x mx-auto max-w-7xl">
         <SectionHeader
-          title="Trust profile at a glance"
-          subtitle="These facts are taken from the Sevakund profile document and its registration pages."
+          title={copy("Trust profile at a glance")}
+          subtitle={copy("These facts are taken from the Sevakund profile document and its registration pages.")}
         />
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6">
           {stats.map((s, i) => (
@@ -381,7 +360,7 @@ function StatsSection() {
                 <Counter end={s.end} suffix={s.suffix} />
               </div>
               <div className="mt-2 text-xs md:text-sm font-semibold text-muted-foreground uppercase tracking-wide">
-                {s.label}
+                {copy(s.label)}
               </div>
             </motion.div>
           ))}
@@ -392,6 +371,7 @@ function StatsSection() {
 }
 
 function AboutPreview() {
+  const { copy } = useCopy();
   return (
     <section className="py-20 md:py-32">
       <div className="container-x mx-auto grid max-w-7xl items-center gap-10 md:gap-12 lg:grid-cols-2 lg:gap-20">
@@ -401,27 +381,25 @@ function AboutPreview() {
           viewport={{ once: true }}
         >
           <div className="text-xs font-bold uppercase tracking-[0.18em] text-accent mb-3">
-            Trust Profile
+            {copy("Trust Profile")}
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight">
-            Built around care, social justice, and ecological balance
+            {copy("Built around care, social justice, and ecological balance")}
           </h2>
           <p className="mt-5 text-muted-foreground text-base md:text-lg leading-relaxed">
-            {siteProfile.name} combines community care with practical development work. The trust
-            profile highlights its vision for human dignity, its service focus across Maharashtra,
-            and its formal registration details from 2024.
+            {siteProfile.name} {copy("combines community care with practical development work. The trust profile highlights its vision for human dignity, its service focus across Maharashtra, and its formal registration details from 2024.")}
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {[
               { t: "Vision", d: siteProfile.vision, Icon: Target },
               { t: "Mission", d: siteProfile.missions[0], Icon: HandHeart },
-              { t: "Values", d: siteProfile.values.join(" / "), Icon: ShieldCheck },
+              { t: "Values", d: siteProfile.values.map((value) => copy(value)).join(" / "), Icon: ShieldCheck },
             ].map(({ t: title, d, Icon }) => (
               <div key={title} className="rounded-2xl p-5 bg-secondary border border-border/50">
                 <Icon className="h-5 w-5 text-accent mb-2" />
-                <div className="font-bold text-sm">{title}</div>
-                <div className="text-xs text-muted-foreground mt-1 leading-relaxed">{d}</div>
+                <div className="font-bold text-sm">{copy(title)}</div>
+                <div className="text-xs text-muted-foreground mt-1 leading-relaxed">{copy(d)}</div>
               </div>
             ))}
           </div>
@@ -430,7 +408,7 @@ function AboutPreview() {
             to="/about"
             className="mt-8 inline-flex items-center gap-2 font-bold text-primary hover:text-accent transition"
           >
-            Read the full trust profile <ArrowRight className="h-4 w-4" />
+            {copy("Read the full trust profile")} <ArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>
 
@@ -446,7 +424,7 @@ function AboutPreview() {
               loading="lazy"
               width={1200}
               height={900}
-              alt="Healthcare"
+              alt={copy("Healthcare")}
               className="h-48 w-full rounded-3xl object-cover shadow-elevated sm:h-56 md:h-80"
             />
             <img
@@ -454,7 +432,7 @@ function AboutPreview() {
               loading="lazy"
               width={1200}
               height={900}
-              alt="Women"
+              alt={copy("Women")}
               className="mt-6 h-40 w-full rounded-3xl object-cover shadow-elevated sm:mt-12 sm:h-48 md:h-60"
             />
             <img
@@ -462,7 +440,7 @@ function AboutPreview() {
               loading="lazy"
               width={1200}
               height={900}
-              alt="Environment"
+              alt={copy("Environment")}
               className="h-40 w-full rounded-3xl object-cover shadow-elevated sm:-mt-4 sm:h-48 md:h-60"
             />
             <img
@@ -470,7 +448,7 @@ function AboutPreview() {
               loading="lazy"
               width={1200}
               height={900}
-              alt="Relief"
+              alt={copy("Relief")}
               className="h-48 w-full rounded-3xl object-cover shadow-elevated sm:-mt-8 sm:h-56 md:h-80"
             />
           </div>
@@ -480,8 +458,8 @@ function AboutPreview() {
                 <BadgeCheck className="h-5 w-5 text-white" />
               </div>
               <div>
-                <div className="text-xs text-muted-foreground">1 February 2024</div>
-                <div className="text-sm font-bold">Trust Registration Date</div>
+                <div className="text-xs text-muted-foreground">{copy("1 February 2024")}</div>
+                <div className="text-sm font-bold">{copy("Trust Registration Date")}</div>
               </div>
             </div>
           </div>
@@ -492,6 +470,7 @@ function AboutPreview() {
 }
 
 function CausesSection() {
+  const { copy } = useCopy();
   const causes = [
     { item: siteProfile.focusAreas[0], Icon: Stethoscope, img: originalImages.health },
     { item: siteProfile.focusAreas[1], Icon: GraduationCap, img: originalImages.education },
@@ -504,9 +483,9 @@ function CausesSection() {
     <section className="py-20 md:py-32 bg-secondary">
       <div className="container-x mx-auto max-w-7xl">
         <SectionHeader
-          eyebrow="Focus areas from the profile"
-          title="What Sevakund prioritizes"
-          subtitle="These are the six stated focus areas in the trust document."
+          eyebrow={copy("Focus areas from the profile")}
+          title={copy("What Sevakund prioritizes")}
+          subtitle={copy("These are the six stated focus areas in the trust document.")}
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {causes.map((c, i) => (
@@ -533,12 +512,12 @@ function CausesSection() {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="font-display text-xl font-bold">{c.item.title}</h3>
+                <h3 className="font-display text-xl font-bold">{copy(c.item.title)}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  {c.item.description}
+                  {copy(c.item.description)}
                 </p>
                 <div className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-accent group-hover:gap-2 transition-all">
-                  Learn more <ArrowRight className="h-4 w-4" />
+                  {copy("Learn more")} <ArrowRight className="h-4 w-4" />
                 </div>
               </div>
             </motion.div>
@@ -550,7 +529,7 @@ function CausesSection() {
 }
 
 function FounderHighlight() {
-  const { t } = useTranslation();
+  const { copy, t } = useCopy();
   return (
     <section className="relative overflow-hidden py-20 md:py-32">
       <div className="absolute inset-0 gradient-dark" />
@@ -615,7 +594,7 @@ function FounderHighlight() {
             to="/founder"
             className="mt-8 inline-flex items-center gap-2 gradient-accent text-accent-foreground rounded-full px-6 py-3 font-bold shadow-glow-orange"
           >
-            View Founder's Journey <ArrowRight className="h-4 w-4" />
+            {copy("View Founder's Journey")} <ArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>
       </div>
@@ -624,6 +603,7 @@ function FounderHighlight() {
 }
 
 function DonationCTA() {
+  const { copy } = useCopy();
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(135deg,#061332_0%,#0b2d76_42%,#0b255f_66%,#1a1d4d_82%,#24183d_100%)] py-16 text-white md:py-24 lg:py-28">
       <div className="pointer-events-none absolute inset-0">
@@ -692,23 +672,22 @@ function DonationCTA() {
           >
             <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-white/16 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold text-white/92 shadow-[0_18px_42px_-20px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:justify-start sm:px-5 sm:py-3 sm:text-sm">
               <ShieldCheck className="h-4 w-4 text-white/90" />
-              Trusted • Transparent • Verified
+              {copy("Trusted • Transparent • Verified")}
             </div>
 
             <h2 className="mt-7 font-display text-[2.65rem] font-bold leading-[0.95] tracking-tight sm:text-[3.5rem] lg:mt-8 lg:text-[5.1rem] xl:text-[5.4rem]">
-              <span className="block">Support the trust</span>
-              <span className="block">with verified</span>
+              <span className="block">{copy("Support the trust")}</span>
+              <span className="block">{copy("with verified")}</span>
               <span className="block">
                 <span className="bg-[linear-gradient(135deg,#ffbf69_0%,#ff972f_42%,#ff7b26_100%)] bg-clip-text text-transparent">
-                  giving
+                  {copy("giving")}
                 </span>{" "}
-                details
+                {copy("details")}
               </span>
             </h2>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-white/82 sm:text-lg md:text-[1.3rem] md:leading-9">
-              The Sevakund profile includes its bank account, 80G approval, 12A registration,
-              NGO Darpan ID, and CSR registration for donor confidence.
+              {copy("The Sevakund profile includes its bank account, 80G approval, 12A registration, NGO Darpan ID, and CSR registration for donor confidence.")}
             </p>
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
@@ -716,13 +695,13 @@ function DonationCTA() {
                 to="/donate"
                 className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[linear-gradient(135deg,#ffb347_0%,#ff8f2f_46%,#ff771f_100%)] px-7 py-4 text-base font-bold text-accent-foreground shadow-[0_20px_50px_-18px_rgba(255,146,47,0.85)] transition duration-300 hover:scale-[1.02] sm:w-auto sm:px-9"
               >
-                <Heart className="h-4 w-4 fill-current" /> View Donation Details
+                <Heart className="h-4 w-4 fill-current" /> {copy("View Donation Details")}
               </Link>
               <Link
                 to="/contact"
                 className="inline-flex w-full items-center justify-center gap-3 rounded-full border border-white/18 bg-white/[0.06] px-7 py-4 text-base font-bold text-white shadow-[0_20px_48px_-26px_rgba(0,0,0,0.7)] backdrop-blur-xl transition duration-300 hover:bg-white/[0.1] sm:w-auto sm:px-9"
               >
-                Contact the Trust <ArrowRight className="h-4 w-4" />
+                {copy("Contact the Trust")} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </motion.div>
@@ -793,9 +772,9 @@ function DonationCTA() {
                       <card.Icon className="h-6 w-6" />
                     </div>
                     <div>
-                      <div className="text-xl font-semibold text-white">{card.title}</div>
+                      <div className="text-xl font-semibold text-white">{copy(card.title)}</div>
                       <div className={`mt-1 text-base font-medium ${card.accentClass}`}>
-                        {card.status}
+                        {copy(card.status)}
                       </div>
                     </div>
                   </div>
@@ -826,6 +805,7 @@ function DonationVerificationCard({
   desktopClass: string;
   delay: number;
 }) {
+  const { copy } = useCopy();
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -840,8 +820,8 @@ function DonationVerificationCard({
           <Icon className="h-6 w-6" />
         </div>
         <div>
-          <div className="text-[1.05rem] font-semibold text-white">{title}</div>
-          <div className={`mt-1 text-lg font-medium ${accentClass}`}>{status}</div>
+          <div className="text-[1.05rem] font-semibold text-white">{copy(title)}</div>
+          <div className={`mt-1 text-lg font-medium ${accentClass}`}>{copy(status)}</div>
         </div>
       </div>
     </motion.div>
@@ -879,13 +859,14 @@ function TestimonialsSection() {
 }
 
 function GalleryPreview() {
+  const { copy } = useCopy();
   return (
       <section className="py-20 md:py-32">
         <div className="container-x mx-auto max-w-7xl">
         <SectionHeader
-          eyebrow="Moments from the field"
-          title="Gallery"
-          subtitle="A curated set of Sevakund photos arranged for a cleaner, more balanced preview."
+          eyebrow={copy("Moments from the field")}
+          title={copy("Gallery")}
+          subtitle={copy("A curated set of Sevakund photos arranged for a cleaner, more balanced preview.")}
         />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
           <HomepageGalleryCard
@@ -916,7 +897,7 @@ function GalleryPreview() {
             to="/gallery"
             className="inline-flex items-center gap-2 font-bold text-primary hover:text-accent transition"
           >
-            View full gallery <ArrowRight className="h-4 w-4" />
+            {copy("View full gallery")} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -925,6 +906,7 @@ function GalleryPreview() {
 }
 
 function HomepageGalleryCard({ image, className }: { image: GalleryImage; className?: string }) {
+  const { copy } = useCopy();
   return (
     <motion.figure
       initial={{ opacity: 0, scale: 0.96 }}
@@ -935,16 +917,16 @@ function HomepageGalleryCard({ image, className }: { image: GalleryImage; classN
       <div className="relative h-full overflow-hidden">
         <img
           src={image.src}
-          alt={image.alt}
+          alt={copy(image.title)}
           loading="lazy"
           className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
         <div className="absolute left-4 top-4 inline-flex rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-foreground">
-          {image.tag}
+          {copy(image.tag)}
         </div>
         <figcaption className="absolute inset-x-0 bottom-0 p-4 text-white">
-          <div className="font-display text-lg md:text-xl font-bold">{image.title}</div>
+          <div className="font-display text-lg md:text-xl font-bold">{copy(image.title)}</div>
         </figcaption>
       </div>
     </motion.figure>

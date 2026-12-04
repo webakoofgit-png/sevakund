@@ -1,24 +1,15 @@
-const pageModules = import.meta.glob("../assets/pdf-original-hd/**/*.jpg", {
-  eager: true,
-  import: "default",
-}) as Record<string, string>;
-
 const curatedModules = import.meta.glob("../assets/original-curated/*.jpg", {
   eager: true,
   import: "default",
 }) as Record<string, string>;
 
-function image(fileName: string, modules = pageModules) {
-  const entry = Object.entries(modules).find(([path]) => path.endsWith(`/${fileName}`));
+function curatedImage(fileName: string) {
+  const entry = Object.entries(curatedModules).find(([path]) => path.endsWith(`/${fileName}`));
   if (!entry) {
     throw new Error(`Missing original PDF image: ${fileName}`);
   }
 
   return entry[1];
-}
-
-function curatedImage(fileName: string) {
-  return image(fileName, curatedModules);
 }
 
 export type OriginalDocumentImage = {
@@ -27,20 +18,6 @@ export type OriginalDocumentImage = {
   collection: "Founder Profile" | "Sevakund Profile";
   alt: string;
 };
-
-export const originalDocumentImages: OriginalDocumentImage[] = Object.entries(pageModules)
-  .map(([path, src]) => {
-    const fileName = path.split("/").pop() ?? path;
-    const collection = path.includes("/founder/") ? "Founder Profile" : "Sevakund Profile";
-
-    return {
-      src,
-      fileName,
-      collection,
-      alt: `${collection} ${fileName.replace(".jpg", "").replaceAll("-", " ")}`,
-    } satisfies OriginalDocumentImage;
-  })
-  .sort((a, b) => a.collection.localeCompare(b.collection) || a.fileName.localeCompare(b.fileName));
 
 export const curatedGalleryImages: OriginalDocumentImage[] = Object.entries(curatedModules)
   .map(([path, src]) => {

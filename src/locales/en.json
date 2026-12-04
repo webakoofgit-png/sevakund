@@ -1,0 +1,287 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "founder": "Founder",
+    "activities": "Activities",
+    "gallery": "Gallery",
+    "donate": "Donate",
+    "contact": "Contact",
+    "donateNow": "Donate Now"
+  },
+  "hero": {
+    "eyebrow": "Dr. A.G.S.S.T Trust",
+    "title": "Together We Can Transform Lives",
+    "subtitle": "Supporting health, education, women empowerment, disaster relief, and sustainable development across Maharashtra.",
+    "cta1": "Donate Now",
+    "cta2": "Become Volunteer",
+    "cta3": "Our Mission",
+    "slides": {
+      "relief": "Disaster Relief",
+      "reliefSub": "Standing with families when it matters most.",
+      "blood": "Blood Donation Drives",
+      "bloodSub": "Saving lives, one donor at a time.",
+      "education": "Education Support",
+      "educationSub": "Books, scholarships and futures."
+    }
+  },
+  "stats": {
+    "title": "Real impact, real numbers",
+    "lives": "Lives Impacted",
+    "blood": "Blood Donation Drives",
+    "villages": "Villages Supported",
+    "students": "Students Helped",
+    "volunteers": "Active Volunteers"
+  },
+  "about": {
+    "eyebrow": "About the Trust",
+    "title": "A movement built on compassion and service",
+    "body": "Dr. Anilkumar Gaikwad Samajik Sevakund Trust is dedicated to uplifting communities across Maharashtra through healthcare, education, women empowerment, and sustainable development.",
+    "vision": "Vision",
+    "visionBody": "A self-reliant, healthy and educated society where no one is left behind.",
+    "mission": "Mission",
+    "missionBody": "To deliver compassionate, sustainable programs that empower individuals and transform villages.",
+    "values": "Our Values",
+    "valuesBody": "Integrity, compassion, transparency, and lasting impact.",
+    "learnMore": "Learn more about us",
+    "pillarsTitle": "Our Pillars",
+    "pillars": [
+      {
+        "t": "Health for All",
+        "d": "Free medical camps, blood drives, cataract surgeries."
+      },
+      {
+        "t": "Education First",
+        "d": "Scholarships, books, and learning centers."
+      },
+      {
+        "t": "Empowered Women",
+        "d": "Skills, livelihoods, and dignity."
+      },
+      {
+        "t": "Resilient Villages",
+        "d": "Water, sanitation, sustainable agriculture."
+      }
+    ],
+    "storyTitle": "Our Story",
+    "storyBody": "Founded by Dr. Anilkumar Baliram Gaikwad — a distinguished engineer, public servant and social reformer — the trust grew from a single village medical camp into a movement spanning healthcare, education and disaster relief across Maharashtra."
+  },
+  "founder": {
+    "eyebrow": "Meet the Founder",
+    "name": "Dr. Anilkumar Baliram Gaikwad",
+    "title": "Engineer · Public Servant · Social Reformer",
+    "intro": "A lifelong commitment to engineering excellence and social service.",
+    "bioTitle": "Biography",
+    "bio": "Dr. Anilkumar Baliram Gaikwad is a distinguished engineer and public servant whose career spans decades of dedicated service to the people of Maharashtra. From contributing to landmark government infrastructure projects to founding the Samajik Sevakund Trust, his work embodies the union of technical excellence and human-centered leadership.",
+    "journeyTitle": "Journey",
+    "awardsTitle": "Awards & Honors",
+    "awardsSubtitle": "Recognizing our commitment to excellence, innovation, and positive impact in society.",
+    "awardsCta": "View Details",
+    "awards": [
+      {
+        "y": "2024",
+        "t": "Lokmat Maharashtra Ratna Award",
+        "d": "For outstanding contribution to public service."
+      },
+      {
+        "y": "2023",
+        "t": "Rashtriya Gaurav Puraskar",
+        "d": "Recognizing sustained social impact."
+      },
+      {
+        "y": "2022",
+        "t": "SKOCH Award",
+        "d": "Excellence in governance and innovation."
+      },
+      {
+        "y": "2020",
+        "t": "Best Engineer Award",
+        "d": "Lifetime engineering achievement."
+      }
+    ],
+    "timeline": [
+      {
+        "y": "1985",
+        "t": "Graduated in Engineering",
+        "d": "Began career in public infrastructure."
+      },
+      {
+        "y": "1995",
+        "t": "Senior Government Service",
+        "d": "Led key state development projects."
+      },
+      {
+        "y": "2008",
+        "t": "First Village Medical Camp",
+        "d": "The spark that became the Trust."
+      },
+      {
+        "y": "2015",
+        "t": "Trust Registered",
+        "d": "Dr. A.G.S.S.T formally established."
+      },
+      {
+        "y": "2024",
+        "t": "20,000+ Lives Touched",
+        "d": "Across 100+ villages in Maharashtra."
+      }
+    ]
+  },
+  "causes": {
+    "title": "Causes We Support",
+    "subtitle": "Six focus areas, one shared purpose — human dignity.",
+    "items": {
+      "health": {
+        "t": "Healthcare",
+        "d": "Medical camps, blood drives, cataract surgeries for the underserved."
+      },
+      "education": {
+        "t": "Education",
+        "d": "Scholarships, learning kits, and infrastructure for rural schools."
+      },
+      "women": {
+        "t": "Women Empowerment",
+        "d": "Skills training, livelihoods, and financial independence."
+      },
+      "environment": {
+        "t": "Environment",
+        "d": "Tree plantation, water conservation and clean villages."
+      },
+      "relief": {
+        "t": "Disaster Relief",
+        "d": "Rapid response, food and shelter during floods and crises."
+      },
+      "agri": {
+        "t": "Sustainable Agriculture",
+        "d": "Modern techniques and dignity for farming families."
+      }
+    }
+  },
+  "activities": {
+    "eyebrow": "What we do on the ground",
+    "title": "Our Activities",
+    "subtitle": "Programs running across districts in Maharashtra.",
+    "list": [
+      {
+        "t": "Blood Donation Drives",
+        "d": "Partnering with hospitals to maintain critical blood supply."
+      },
+      {
+        "t": "Cataract Surgeries",
+        "d": "Free vision-restoring surgeries for the rural elderly."
+      },
+      {
+        "t": "Education Support",
+        "d": "Scholarships, books, uniforms and tuition."
+      },
+      {
+        "t": "Flood Relief",
+        "d": "Emergency food, water and shelter during monsoons."
+      },
+      {
+        "t": "Village Adoption",
+        "d": "Long-term holistic development of underserved villages."
+      },
+      {
+        "t": "Old Age Home Support",
+        "d": "Care, companionship and dignity for elders."
+      },
+      {
+        "t": "Food Distribution",
+        "d": "Daily meals for families in extreme need."
+      },
+      {
+        "t": "Tree Plantation",
+        "d": "Restoring green cover and watersheds."
+      },
+      {
+        "t": "Community Development",
+        "d": "Sanitation, livelihoods and infrastructure."
+      }
+    ]
+  },
+  "donate": {
+    "eyebrow": "Your gift transforms lives",
+    "title": "Make a Donation",
+    "subtitle": "Choose a monthly commitment or give a one-time gift. Every rupee reaches the field.",
+    "monthlyBadge": "Most Popular",
+    "monthlyTitle": "₹99 Monthly Supporter",
+    "monthlyBody": "Become a monthly supporter — auto-pay subscription, cancel anytime.",
+    "monthlyCta": "Become a Monthly Supporter",
+    "oneTimeTitle": "One-Time Donation",
+    "oneTimeBody": "Give what you can today — every gift makes a difference.",
+    "customAmount": "Enter custom amount",
+    "proceed": "Proceed to Donate",
+    "form": {
+      "name": "Full Name",
+      "mobile": "Mobile Number",
+      "email": "Email",
+      "pan": "PAN Number (for 80G receipt)",
+      "address": "Address",
+      "amount": "Donation Amount (₹)"
+    },
+    "tax": "All donations are eligible for 80G tax exemption.",
+    "success": "Thank you! Your donation request has been recorded. Razorpay integration coming soon.",
+    "receipt": "An 80G receipt will be emailed to you."
+  },
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "Contact Us",
+    "subtitle": "We'd love to hear from you. Partner with us, volunteer, or just say hello.",
+    "address": "Office Address",
+    "phone": "Phone",
+    "email": "Email",
+    "formTitle": "Send us a message",
+    "fields": {
+      "name": "Your Name",
+      "email": "Email Address",
+      "phone": "Phone",
+      "subject": "Subject",
+      "message": "Your Message"
+    },
+    "send": "Send Message",
+    "whatsapp": "Chat on WhatsApp",
+    "sent": "Thank you — we've received your message and will reply soon."
+  },
+  "cta": {
+    "title": "Be the reason someone smiles today",
+    "subtitle": "Join thousands of supporters changing lives across Maharashtra.",
+    "donateMonthly": "Donate ₹99 Monthly",
+    "donateOnce": "One-Time Donation"
+  },
+  "testimonials": {
+    "title": "Voices from the field",
+    "items": [
+      {
+        "q": "The cataract surgery camp gave my mother her sight back. We have no words.",
+        "a": "Sunita P., Satara"
+      },
+      {
+        "q": "Their scholarship let me finish my engineering degree.",
+        "a": "Rohit M., Pune"
+      },
+      {
+        "q": "When the floods came, they were the first to arrive. Truly selfless.",
+        "a": "Village Head, Kolhapur"
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Together We Can Transform Lives.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact",
+    "newsletter": "Newsletter",
+    "newsletterBody": "Get monthly impact stories in your inbox.",
+    "subscribe": "Subscribe",
+    "emailPh": "Your email",
+    "rights": "All rights reserved.",
+    "regNo": "Reg. No.",
+    "pan": "PAN",
+    "ngoId": "NGO Darpan ID"
+  },
+  "certifications": {
+    "eighty": "80G Certified",
+    "twelveA": "12A Certified",
+    "darpan": "NGO Darpan Registered"
+  }
+}

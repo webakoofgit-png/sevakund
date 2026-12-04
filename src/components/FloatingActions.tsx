@@ -1,7 +1,9 @@
+import { useCopy } from "@/lib/copy";
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 
 export function FloatingActions() {
+  const { copy } = useCopy();
   const [show, setShow] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -32,8 +34,8 @@ export function FloatingActions() {
         href="https://wa.me/918788390876"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-4 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-[oklch(0.62_0.17_145)] text-white shadow-elevated transition hover:scale-110 animate-pulse-ring md:bottom-6 md:right-6 md:h-14 md:w-14"
-        aria-label="Chat on WhatsApp"
+        className="fixed bottom-4 end-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-[oklch(0.62_0.17_145)] text-white shadow-elevated transition hover:scale-110 animate-pulse-ring md:bottom-6 md:end-6 md:h-14 md:w-14"
+        aria-label={copy("Chat on WhatsApp")}
       >
         <WhatsAppIcon className="h-5 w-5 md:h-6 md:w-6" />
       </a>
@@ -42,8 +44,8 @@ export function FloatingActions() {
       {show && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-18 right-4 z-40 grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-foreground shadow-elevated transition hover:scale-110 animate-fade-in md:bottom-24 md:right-6 md:h-11 md:w-11"
-          aria-label="Back to top"
+          className="fixed bottom-18 end-4 z-40 grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-foreground shadow-elevated transition hover:scale-110 animate-fade-in md:bottom-24 md:end-6 md:h-11 md:w-11"
+          aria-label={copy("Back to top")}
         >
           <ArrowUp className="h-4.5 w-4.5 md:h-5 md:w-5" />
         </button>

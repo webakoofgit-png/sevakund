@@ -3,6 +3,7 @@
 @import "tw-animate-css";
 
 @source "../src";
+@source not "../src/locales";
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -292,4 +293,23 @@
   background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.4), transparent);
   background-size: 200% 100%;
   animation: shimmer 2.5s infinite;
+}
+
+/* Keep addresses, account references and phone numbers readable in RTL layouts. */
+[dir="rtl"] :is(a[href^="tel:"], a[href^="mailto:"], input[type="email"], input[type="tel"]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:is([dir="rtl"], :lang(hi, mr, bn, gu, ta, kn, ml, pa, ne, ja, zh, ko, th, am))
+  :is(.font-display, .font-ornate, .font-script) {
+  font-family: system-ui, "Nirmala UI", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+[dir="rtl"] :is(.lucide-arrow-right, .lucide-chevron-right) {
+  scale: -1 1;
+}
+
+:where(h1, h2, h3, h4, p) {
+  overflow-wrap: anywhere;
 }

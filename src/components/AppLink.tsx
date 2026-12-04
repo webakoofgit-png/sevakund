@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { navigate, useLocation } from "@/lib/navigation";
+import { navigate, useLocalizedPath, useLocation } from "@/lib/navigation";
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   to: string;
@@ -18,6 +18,7 @@ export function Link({
   ...props
 }: LinkProps) {
   const { pathname } = useLocation();
+  const href = useLocalizedPath(to);
   const isActive =
     activeOptions?.exact || to === "/"
       ? pathname === to
@@ -28,12 +29,13 @@ export function Link({
 
   return (
     <a
-      href={to}
+      href={href}
       className={resolvedClassName}
+      aria-current={isActive ? "page" : undefined}
       onClick={(event) => {
         onClick?.(event);
         if (
-          event.defaultPrevented ||
+          event.defaultPrevented || props.target || props.download ||
           event.button !== 0 ||
           event.metaKey ||
           event.altKey ||
@@ -44,7 +46,7 @@ export function Link({
         }
 
         event.preventDefault();
-        navigate(to);
+        navigate(href);
       }}
       {...props}
     >

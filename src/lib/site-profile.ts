@@ -1,6 +1,7 @@
 export const siteProfile = {
   name: "Dr. Anilkumar Gaikwad Samajik Sevakund Trust",
   shortName: "Dr. A.G.S.S.T",
+  marathiName: "डॉ. अनिलकुमार गायकवाड सामाजिक सेवाकुंड ट्रस्ट",
   yearEstablished: 2023,
   boardMembers: 9,
   registrationDate: "1 February 2024",
@@ -23,6 +24,25 @@ export const siteProfile = {
     "Capacity building of institutions through training",
     "Livelihood security through watershed development",
     "Skill development",
+  ],
+  pillars: [
+    "The communities we work with",
+    "Stakeholders",
+    "Staff",
+    "Volunteers",
+    "Donor partners",
+  ],
+  aims: [
+    ["Poverty alleviation", "Improve access to basic necessities, vocational training, economic opportunities, and sustainable livelihoods."],
+    ["Healthcare", "Improve access to medical services, health education, disease prevention, and essential medicines."],
+    ["Education", "Support schools, scholarships, teacher training, and educational resources."],
+    ["Human rights", "Promote fair treatment, support marginalized communities, and raise awareness of human rights abuses."],
+    ["Environmental conservation", "Promote conservation, sustainable practices, and environmental education."],
+    ["Gender equality", "Empower women and girls and address gender-based violence and discrimination."],
+    ["Disaster relief", "Support communities affected by natural disasters, conflict, and other crises."],
+    ["Community development", "Support local infrastructure and economic development so communities can address their needs."],
+    ["Advocacy and policy change", "Advocate for policies, laws, and practices that support positive social change."],
+    ["Cultural preservation", "Support cultural heritage, traditions, languages, and cultural exchange."],
   ],
   focusAreas: [
     {
@@ -124,7 +144,7 @@ export const siteProfile = {
       date: "1 February 2024",
     },
     {
-      label: "NGO Darpan",
+      label: "NITI Aayog / NGO Darpan",
       value: "MH/2024/0409169",
       date: "8 May 2024",
     },
@@ -168,15 +188,15 @@ export const complianceCards = [
   {
     title: "80G approval",
     value: "AAETD6438KF20241",
-    detail: "Provisional approval dated 24 February 2024.",
+    detail: "The 2024 profile records provisional approval dated 24 February 2024 for AY 2024–25 through AY 2026–27.",
   },
   {
     title: "12A registration",
     value: "AAETD6438KE20231",
-    detail: "Provisional registration dated 24 February 2024.",
+    detail: "The 2024 profile records provisional registration dated 24 February 2024 for AY 2024–25 through AY 2026–27.",
   },
   {
-    title: "NGO Darpan",
+    title: "NITI Aayog / NGO Darpan",
     value: "MH/2024/0409169",
     detail: "Registered on 8 May 2024.",
   },

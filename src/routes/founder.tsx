@@ -1,32 +1,11 @@
+import { useCopy } from "@/lib/copy";
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
 import { ArrowRight, Award, Sparkles } from "lucide-react";
 import { PageHero } from "@/components/Breadcrumb";
 import { originalImages } from "@/lib/original-images";
 
-const createFileRoute = (_path: string) => (config: unknown) => config;
-
-export const Route = createFileRoute("/founder")({
-  head: () => ({
-    meta: [
-      { title: "Founder - Dr. Anilkumar Baliram Gaikwad" },
-      {
-        name: "description",
-        content:
-          "The journey, awards and contributions of Dr. Anilkumar Baliram Gaikwad - engineer, public servant and founder of the Trust.",
-      },
-      { property: "og:title", content: "Dr. Anilkumar Baliram Gaikwad - Founder" },
-      { property: "og:description", content: "Engineer | Public Servant | Social Reformer" },
-      { property: "og:url", content: "/founder" },
-      { property: "og:type", content: "profile" },
-    ],
-    links: [{ rel: "canonical", href: "/founder" }],
-  }),
-  component: FounderPage,
-});
-
 export default function FounderPage() {
-  const { t } = useTranslation();
+  const { copy, t } = useCopy();
   const awards = t("founder.awards", { returnObjects: true }) as Array<{
     y: string;
     t: string;
@@ -74,23 +53,23 @@ export default function FounderPage() {
             </div>
             <div className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-soft">
               <div className="text-xs font-bold uppercase tracking-widest text-accent">
-                Quick Facts
+                {copy("Quick Facts")}
               </div>
               <ul className="mt-3 space-y-2 text-sm">
                 <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
-                  <span className="text-muted-foreground">Role</span>
-                  <span className="font-bold">Founder & Chairman</span>
+                  <span className="text-muted-foreground">{copy("Role")}</span>
+                  <span className="font-bold">{copy("Founder & Chairman")}</span>
                 </li>
                 <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
-                  <span className="text-muted-foreground">Profession</span>
-                  <span className="font-bold">Engineer</span>
+                  <span className="text-muted-foreground">{copy("Profession")}</span>
+                  <span className="font-bold">{copy("Engineer")}</span>
                 </li>
                 <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
-                  <span className="text-muted-foreground">Awards</span>
+                  <span className="text-muted-foreground">{copy("Awards")}</span>
                   <span className="font-bold">{awards.length}+</span>
                 </li>
                 <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between">
-                  <span className="text-muted-foreground">Years of Service</span>
+                  <span className="text-muted-foreground">{copy("Years of Service")}</span>
                   <span className="font-bold">40+</span>
                 </li>
               </ul>
@@ -118,7 +97,7 @@ export default function FounderPage() {
               <h3 className="mb-6 flex items-center gap-2 font-display text-2xl font-bold">
                 <Sparkles className="h-5 w-5 text-accent" /> {t("founder.journeyTitle")}
               </h3>
-              <div className="relative space-y-6 border-l-2 border-dashed border-border pl-6 sm:pl-8">
+              <div className="relative space-y-6 border-s-2 border-dashed border-border ps-6 sm:ps-8">
                 {timeline.map((milestone, index) => (
                   <motion.div
                     key={milestone.y + milestone.t}
@@ -128,10 +107,10 @@ export default function FounderPage() {
                     transition={{ delay: index * 0.05 }}
                     className="relative"
                   >
-                    <div className="absolute -left-[1.65rem] top-1 h-4 w-4 rounded-full ring-4 ring-background gradient-accent sm:-left-[2.4rem]" />
+                    <div className="absolute -start-[1.65rem] top-1 h-4 w-4 rounded-full ring-4 ring-background gradient-accent sm:-start-[2.4rem]" />
                     <div className="text-xs font-mono font-bold text-accent">{milestone.y}</div>
                     <div className="mt-0.5 font-display text-lg font-bold">{milestone.t}</div>
-                    <p className="mt-1 text-sm text-muted-foreground">{milestone.d}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{copy(milestone.d)}</p>
                   </motion.div>
                 ))}
               </div>
@@ -208,7 +187,7 @@ export default function FounderPage() {
               className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-accent"
             >
               <span className="h-px w-10 bg-accent/70" />
-              Recognition
+              {copy("Recognition")}
               <span className="h-px w-10 bg-accent/70" />
             </motion.div>
             <motion.h2
@@ -279,7 +258,7 @@ export default function FounderPage() {
                     </h3>
                     <div className="mt-3 h-1 w-10 rounded-full bg-accent/80" />
                     <p className="mt-4 max-w-[15rem] text-sm leading-relaxed text-muted-foreground sm:text-base">
-                      {award.d}
+                      {copy(award.d)}
                     </p>
                     <span className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-accent transition group-hover:gap-3">
                       {awardsCta} <ArrowRight className="h-4 w-4" />

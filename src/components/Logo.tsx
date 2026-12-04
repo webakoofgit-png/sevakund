@@ -1,3 +1,4 @@
+import { useCopy } from "@/lib/copy";
 // Placeholder logo — replace with PDF-extracted artwork.
 // Orange / Blue / White brand theme.
 export function Logo({
@@ -9,6 +10,7 @@ export function Logo({
   showText?: boolean;
   variant?: "dark" | "light";
 }) {
+  const { copy } = useCopy();
   const text = variant === "light" ? "text-white" : "text-[var(--ink)]";
   return (
     <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
@@ -45,7 +47,7 @@ export function Logo({
           <div
             className={`truncate font-display font-bold text-[0.95rem] sm:text-base md:text-lg ${text}`}
           >
-            Sevakund sanstha
+            {copy("Sevakund sanstha")}
           </div>
         </div>
       )}

@@ -1,3 +1,6 @@
+import { useLayoutEffect } from "react";
+import { useCopy } from "@/lib/copy";
+import { PageMetadata } from "./components/PageMetadata";
 import { Heart } from "lucide-react";
 import { Link } from "./components/AppLink";
 import { FloatingActions } from "./components/FloatingActions";
@@ -12,31 +15,22 @@ import DonatePage from "./routes/donate";
 import FounderPage from "./routes/founder";
 import GalleryPage from "./routes/gallery";
 
-const titles: Record<string, string> = {
-  "/": "Dr. A.G.S.S.T Trust - Sevakund",
-  "/about": "About Us - Dr. A.G.S.S.T Trust",
-  "/founder": "Founder - Dr. Anilkumar Baliram Gaikwad",
-  "/activities": "Our Activities - Dr. A.G.S.S.T Trust",
-  "/gallery": "Gallery - Dr. A.G.S.S.T Trust",
-  "/donate": "Donate - Dr. A.G.S.S.T Trust",
-  "/contact": "Contact - Dr. A.G.S.S.T Trust",
-};
-
 function NotFoundPage() {
+  const { copy } = useCopy();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 pt-20">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-display font-bold text-gradient-primary">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{copy("Page not found")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          {copy("The page you're looking for doesn't exist or has been moved.")}
         </p>
         <Link
           to="/"
           className="mt-6 inline-flex items-center gap-2 rounded-full gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow-blue"
         >
           <Heart className="h-4 w-4 fill-current" />
-          Go home
+          {copy("Go home")}
         </Link>
       </div>
     </div>
@@ -45,7 +39,6 @@ function NotFoundPage() {
 
 function CurrentPage() {
   const { pathname } = useLocation();
-  document.title = titles[pathname] ?? titles["/"];
 
   switch (pathname) {
     case "/":
@@ -68,8 +61,13 @@ function CurrentPage() {
 }
 
 export default function App() {
+  useLayoutEffect(() => {
+    delete document.documentElement.dataset.detectingLanguage;
+  }, []);
+
   return (
     <>
+      <PageMetadata />
       <Navbar />
       <main className="min-h-screen overflow-x-clip">
         <CurrentPage />

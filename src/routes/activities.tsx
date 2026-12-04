@@ -1,3 +1,4 @@
+import { useCopy } from "@/lib/copy";
 import { motion } from "framer-motion";
 import {
   Droplet,
@@ -14,26 +15,6 @@ import { PageHero } from "@/components/Breadcrumb";
 import { originalImages } from "@/lib/original-images";
 import { siteProfile } from "@/lib/site-profile";
 
-const createFileRoute = (_path: string) => (config: unknown) => config;
-
-export const Route = createFileRoute("/activities")({
-  head: () => ({
-    meta: [
-      { title: "Our Activities - Dr. A.G.S.S.T Trust" },
-      {
-        name: "description",
-        content:
-          "Education support, healthcare, relief work, and community development activities undertaken by Sevakund.",
-      },
-      { property: "og:title", content: "Our Activities" },
-      { property: "og:description", content: "Programs across districts in Maharashtra." },
-      { property: "og:url", content: "/activities" },
-    ],
-    links: [{ rel: "canonical", href: "/activities" }],
-  }),
-  component: ActivitiesPage,
-});
-
 const ICONS = [Droplet, Eye, BookOpen, LifeBuoy, Home, Heart, Utensils, TreePine, Building2];
 const IMAGES = [
   originalImages.heroBlood,
@@ -48,14 +29,15 @@ const IMAGES = [
 ];
 
 export default function ActivitiesPage() {
+  const { copy } = useCopy();
   const items = siteProfile.activityHighlights;
 
   return (
     <>
       <PageHero
-        title="Activities"
-        subtitle="Recent work highlighted in the trust profile includes education support, relief distribution, healthcare help, and community outreach."
-        breadcrumb="Activities"
+        title={copy("Activities")}
+        subtitle={copy("Recent work highlighted in the trust profile includes education support, relief distribution, healthcare help, and community outreach.")}
+        breadcrumb={copy("Activities")}
         image={originalImages.activities}
       />
 
@@ -87,12 +69,12 @@ export default function ActivitiesPage() {
                       <Icon className="h-5 w-5 text-accent-foreground" />
                     </div>
                     <h3 className="absolute bottom-4 left-4 right-4 font-display text-xl font-bold text-white">
-                      {it.title}
+                      {copy(it.title)}
                     </h3>
                   </div>
                   <div className="p-6">
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      {it.description}
+                      {copy(it.description)}
                     </p>
                   </div>
                 </motion.article>

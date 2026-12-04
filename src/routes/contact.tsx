@@ -1,32 +1,15 @@
+import { useLocalizedValidation } from "@/lib/form-validation";
+import { useCopy } from "@/lib/copy";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
 import { Mail, Phone, MapPin, Send, MessageCircle, Check, Globe } from "lucide-react";
 import { PageHero } from "@/components/Breadcrumb";
 import { originalImages } from "@/lib/original-images";
 import { siteProfile } from "@/lib/site-profile";
 
-const createFileRoute = (_path: string) => (config: unknown) => config;
-
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact - Dr. A.G.S.S.T Trust" },
-      {
-        name: "description",
-        content: "Get in touch with the Sevakund trust office in Warje, Pune.",
-      },
-      { property: "og:title", content: "Contact Us" },
-      { property: "og:description", content: "Reach our team in Pune, Maharashtra." },
-      { property: "og:url", content: "/contact" },
-    ],
-    links: [{ rel: "canonical", href: "/contact" }],
-  }),
-  component: ContactPage,
-});
-
 export default function ContactPage() {
-  const { t } = useTranslation();
+  const { copy, t } = useCopy();
+  const validation = useLocalizedValidation();
   const [sent, setSent] = useState(false);
   const [f, setF] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const secondaryPhone = siteProfile.phoneNumbers[1];
@@ -37,7 +20,7 @@ export default function ContactPage() {
       Icon: Phone,
       title: t("contact.phone"),
       primary: siteProfile.primaryPhone,
-      secondary: secondaryPhone ? `Alternate: ${secondaryPhone}` : undefined,
+      secondary: secondaryPhone ? copy("Alternate: {{phone}}", { phone: secondaryPhone }) : undefined,
       href: `tel:${siteProfile.primaryPhone}`,
       cta: "Call now",
     },
@@ -89,7 +72,7 @@ export default function ContactPage() {
     <>
       <PageHero
         title={t("contact.title")}
-        subtitle="Visit, call, email, or message the trust team using the profile details below."
+        subtitle={copy("Visit, call, email, or message the trust team using the profile details below.")}
         breadcrumb={t("nav.contact")}
         image={originalImages.contact}
       />
@@ -106,14 +89,13 @@ export default function ContactPage() {
               <MapPin className="h-6 w-6" />
             </div>
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-              Registered Office
+              {copy("Registered Office")}
             </p>
             <h3 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
               {t("contact.address")}
             </h3>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Visit the trust office for official enquiries, donor support, and in-person
-              coordination.
+              {copy("Visit the trust office for official enquiries, donor support, and in-person coordination.")}
             </p>
             <div className="mt-6 rounded-2xl border border-border bg-secondary px-5 py-5">
               <p className="text-base leading-8 text-foreground">{siteProfile.address}</p>
@@ -125,13 +107,13 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center rounded-full gradient-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-glow-blue sm:w-auto"
               >
-                Get Directions
+                {copy("Get Directions")}
               </a>
               <a
                 href={`tel:${siteProfile.primaryPhone}`}
                 className="inline-flex w-full items-center justify-center rounded-full border border-border px-5 py-3 text-sm font-bold text-foreground transition hover:border-accent sm:w-auto"
               >
-                Call Office
+                {copy("Call Office")}
               </a>
             </div>
 
@@ -143,16 +125,16 @@ export default function ContactPage() {
                     className="rounded-2xl border border-border bg-secondary px-5 py-5"
                   >
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                      {card.label}
+                      {copy(card.label)}
                     </p>
                     <h4 className="mt-2 font-display text-xl font-bold text-foreground">
-                      {card.title}
+                      {copy(card.title)}
                     </h4>
                     <div className="mt-4 space-y-3">
                       {card.items.map((item) => (
                         <div key={item} className="flex items-start gap-3">
                           <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                          <p className="text-sm leading-relaxed text-muted-foreground">{item}</p>
+                          <p className="text-sm leading-relaxed text-muted-foreground">{copy(item)}</p>
                         </div>
                       ))}
                     </div>
@@ -170,14 +152,13 @@ export default function ContactPage() {
             className="rounded-3xl border border-border bg-card p-6 shadow-soft transition hover:shadow-elevated md:p-8 xl:col-span-2"
           >
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-              Quick Contact
+              {copy("Quick Contact")}
             </p>
             <h3 className="mt-2 font-display text-3xl font-bold text-foreground">
-              Reach Us Directly
+              {copy("Reach Us Directly")}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Use the fastest channel below for calls, email updates, or a quick visit to our
-              official website.
+              {copy("Use the fastest channel below for calls, email updates, or a quick visit to our official website.")}
             </p>
 
             <div className="mt-6 space-y-4">
@@ -192,14 +173,14 @@ export default function ContactPage() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                        {item.title}
+                        {copy(item.title)}
                       </p>
                       <p className="mt-2 text-lg font-semibold text-foreground break-all">
                         {item.primary}
                       </p>
                       {item.secondary ? (
                         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                          {item.secondary}
+                          {copy(item.secondary)}
                         </p>
                       ) : null}
                       <a
@@ -208,7 +189,7 @@ export default function ContactPage() {
                         rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                         className="mt-3 inline-flex items-center text-sm font-bold text-primary transition hover:text-accent"
                       >
-                        {item.cta}
+                        {copy(item.cta)}
                       </a>
                     </div>
                   </div>
@@ -227,10 +208,9 @@ export default function ContactPage() {
                 <div className="h-16 w-16 mx-auto rounded-full gradient-accent grid place-items-center">
                   <Check className="h-8 w-8 text-accent-foreground" />
                 </div>
-                <h3 className="mt-5 font-display text-2xl font-bold">Message received</h3>
+                <h3 className="mt-5 font-display text-2xl font-bold">{copy("Message received")}</h3>
                 <p className="mt-2 text-muted-foreground">
-                  {t("contact.sent")} You can also call {siteProfile.primaryPhone} or email{" "}
-                  {siteProfile.email} for a faster response.
+                  {t("contact.sent")} {copy("You can also call {{phone}} or email {{email}} for a faster response.", { phone: siteProfile.primaryPhone, email: siteProfile.email })}
                 </p>
               </div>
             ) : (
@@ -268,6 +248,7 @@ export default function ContactPage() {
                     {t("contact.fields.message")}
                   </span>
                   <textarea
+                    {...validation}
                     required
                     value={f.message}
                     onChange={(e) => setF({ ...f, message: e.target.value })}
@@ -297,7 +278,7 @@ export default function ContactPage() {
 
           <div className="min-h-[320px] overflow-hidden rounded-3xl border border-border shadow-soft sm:min-h-[400px] xl:col-span-2">
             <iframe
-              title="Office Location"
+              title={copy("Office Location")}
               src={`https://www.google.com/maps?q=${encodeURIComponent(siteProfile.mapQuery)}&output=embed`}
               className="h-full min-h-[320px] w-full sm:min-h-[400px]"
               loading="lazy"
@@ -323,12 +304,14 @@ function CField({
   type?: string;
   required?: boolean;
 }) {
+  const validation = useLocalizedValidation();
   return (
     <label className="block">
       <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
         {label}
       </span>
       <input
+        {...validation}
         type={type}
         value={v}
         onChange={(e) => on(e.target.value)}
