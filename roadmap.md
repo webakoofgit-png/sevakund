@@ -1,0 +1,4 @@
+- [x] Review the design reference and Sevakund source content and photos.
+- [ ] Build the shared design system, navigation, and all 15 requested pages.
+- [ ] Verify desktop/mobile rendering and the primary page-navigation flows.
+- [ ] Run route tests, review preview diagnostics, and commit the finished work.

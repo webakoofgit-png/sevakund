@@ -1,0 +1,123 @@
+.founder-showcase {
+  position: relative;
+  padding: clamp(32px, 5vw, 74px) clamp(64px, 8vw, 116px) 20px;
+  border: 1px solid #d1e3ed;
+  border-radius: clamp(20px, 4vw, 42px);
+  background: #e6f1f7;
+  color: #192e3a;
+  touch-action: pan-y;
+}
+
+.founder-showcase__slide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(26px, 5vw, 70px);
+}
+
+.founder-showcase__copy .eyebrow {
+  margin-bottom: 12px;
+  color: #355d74;
+}
+
+.founder-showcase__copy h2 {
+  margin: 0;
+  font-family: var(--font-display-family);
+  font-size: clamp(1.85rem, 3.7vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.founder-showcase__copy > p:not(.eyebrow) {
+  max-width: 50ch;
+  margin: 16px 0 22px;
+  line-height: 1.6;
+}
+
+.founder-showcase__link {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: #213e51;
+  color: #fff;
+  text-decoration: none;
+}
+
+.founder-showcase__link:hover {
+  background: #355d74;
+}
+
+.founder-showcase__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  background: #d0e1ea;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+.founder-showcase__arrows {
+  position: absolute;
+  inset: 0 clamp(10px, 2vw, 30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.founder-showcase__arrows .hero__control {
+  border-color: #91acbe;
+  background: #f6fbff;
+  color: #213e51;
+  pointer-events: auto;
+}
+
+.founder-showcase__arrows .hero__control:hover {
+  background: #213e51;
+  color: #fff;
+}
+
+.founder-showcase__dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.founder-showcase__dots button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+}
+
+.founder-showcase__dots button::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7794a6;
+  content: "";
+}
+
+.founder-showcase__dots [aria-current="true"]::before {
+  background: #213e51;
+}
+
+@media (max-width: 760px) {
+  .founder-showcase {
+    padding: 20px 20px 12px;
+  }
+
+  .founder-showcase__slide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .founder-showcase__image {
+    grid-row: 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .founder-showcase__arrows {
+    inset: auto 14px 9px;
+  }
+}
