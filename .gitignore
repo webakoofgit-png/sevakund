@@ -15,6 +15,11 @@ dist-ssr
 .tanstack/**
 .nitro
 *.local
+database/workbench-setup.local.sql
+database/workbench-donation-permissions.sql
+.env
+.env.*
+!.env.example
 
 # Wrangler / Cloudflare
 .wrangler/
