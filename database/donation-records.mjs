@@ -66,10 +66,15 @@ export async function donationRecords(pool, view, params) {
   }
   const source = `FROM (${base}) AS records${conditions.length ? " WHERE " + conditions.join(" AND ") : ""}`;
   const order = view === "upcoming" ? "ASC" : "DESC";
+  const donors = view === "donors" || view === "monthly-donors";
+  const limit = view === "donors" && params.get("recent") === "1" ? 5 : 50;
+  const donorCount = donors
+    ? (await pool.execute("SELECT COUNT(*) AS total " + source, values))[0][0].total
+    : undefined;
   const [rows] = await pool.execute(
-    `SELECT reference, name, type, status, amountPaise, DATE_FORMAT(recordDate, '%Y-%m-%d') AS recordDate
-     ${source} ORDER BY records.recordDate ${order}, reference LIMIT 51 OFFSET ?`,
-    [...values, (page - 1) * 50],
+    `SELECT reference, name, type, status, amountPaise, DATE_FORMAT(recordDate, '${donors ? "%Y-%m-%d %H:%i" : "%Y-%m-%d"}') AS recordDate
+     ${source} ORDER BY records.recordDate ${order}, ${donors ? "CAST(reference AS UNSIGNED) DESC" : "reference"} LIMIT ${limit + 1} OFFSET ?`,
+    [...values, (page - 1) * limit],
   );
-  return { records: rows.slice(0, 50), hasMore: rows.length > 50 };
+  return { records: rows.slice(0, limit), hasMore: rows.length > limit, donorCount };
 }

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { navigationLabels, type NavigationLanguage } from "@/lib/navigation-language";
 import { focusAreas } from "@/lib/sevakund-content";
 import { BrandMark } from "./brand-mark";
+import { Analytics } from "./analytics";
 import { LanguageSwitcher } from "./language-switcher";
 import { cmsSections } from "@/lib/site-cms";
 import { contentFields, usePublishedContent, useTrustContact } from "@/hooks/use-published-content";
@@ -166,7 +167,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </nav>
           <div className="site-header__actions">
             <LanguageSwitcher language={language} onChange={changeLanguage} />
-            <Link className="site-button button-brand header-donate" to="/donate">
+            <Link
+              className="site-button button-brand header-donate"
+              to="/donate"
+              state={(prev) => ({ ...prev, donorEntry: true })}
+              onClick={() => window.dispatchEvent(new Event("donor-open"))}
+            >
               {translate("Donate Now")}
             </Link>
             <button
@@ -221,7 +227,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <Link
             to="/donate"
             className="site-button button-brand mobile-menu__donate"
-            onClick={() => setMobile(false)}
+            state={(prev) => ({ ...prev, donorEntry: true })}
+            onClick={() => {
+              setMobile(false);
+              window.dispatchEvent(new Event("donor-open"));
+            }}
           >
             {translate("Donate Now")}
           </Link>
@@ -267,6 +277,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <a href={office.website}>{new URL(office.website).hostname}</a>
           </div>
         </div>
+        <Analytics />
         <p className="site-footer__credit">
           ©copyrights 2026 . All Rights Reserved By Sevakund and Designed By{" "}
           <a href="https://webakoof.com/">Webakoof</a>

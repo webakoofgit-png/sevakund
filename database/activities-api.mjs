@@ -5,12 +5,19 @@ import { parseEnv } from "node:util";
 import { readFile } from "node:fs/promises";
 import mysql from "mysql2/promise";
 import { donationRecords } from "./donation-records.mjs";
+import { paymentRoutes } from "./payments.mjs";
+import { donorAuth } from "./donors.mjs";
 import { getImage, isImageReference, saveImage } from "./image-media.mjs";
 import { cmsLinks, cmsSections, newHeroBanner } from "../src/lib/site-cms.ts";
 
 const derive = promisify(scrypt);
 const ownerEmail = "sevakund01@gmail.com";
-const adminOrigins = new Set(["http://localhost:5173", "http://127.0.0.1:5173"]);
+const adminOrigins = new Set([
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:8080",
+  "http://127.0.0.1:8080",
+]);
 const url = new URL(process.env.MYSQL_DATABASE_URL);
 const pool = mysql.createPool({
   uri: url.href,
@@ -91,6 +98,8 @@ function websiteFields(defaults, input) {
   );
 }
 
+const payments = paymentRoutes(pool, json);
+const donors = donorAuth(pool, json, readJson);
 const server = createServer(async (request, response) => {
   try {
     const requestUrl = new URL(request.url ?? "/", "http://127.0.0.1");
@@ -99,7 +108,25 @@ const server = createServer(async (request, response) => {
     const token = request.headers.cookie?.match(
       /(?:^|;\s*)sevakund_owner=([a-f0-9]{64})(?:;|$)/,
     )?.[1];
-    const signedIn = Boolean(token && (sessions.get(token) ?? 0) > Date.now());
+    const owner = sessions.get(token);
+    const signedIn = Boolean(owner && owner.expires > Date.now());
+    const donorOwner = signedIn && !owner.donorSignedOut ? owner : null;
+    if (path.startsWith("/sevakund-api/donor/"))
+      return await donors.route(
+        request,
+        response,
+        path.slice("/sevakund-api/donor/".length),
+        donorOwner,
+      );
+    if (path.startsWith("/sevakund-api/payments/"))
+      return payments(
+        request,
+        response,
+        path.slice("/sevakund-api/payments/".length),
+        path.endsWith("/checkout") ? await donors.account(request, donorOwner) : null,
+      ).catch(() => {
+        if (!response.headersSent) json(response, 500, { error: "Payment service unavailable." });
+      });
     const imageId = path.match(/^\/sevakund-api\/media\/([a-f0-9]{64})$/)?.[1];
     if (imageId && (method === "GET" || method === "HEAD")) {
       const image = await getImage(pool, imageId, signedIn);
@@ -178,9 +205,9 @@ const server = createServer(async (request, response) => {
       if (!match || email !== ownerEmail)
         return json(response, 401, { error: "Check your email and password." });
       lockout.count = 0;
-      for (const [token, expiry] of sessions) if (expiry <= now) sessions.delete(token);
+      for (const [token, session] of sessions) if (session.expires <= now) sessions.delete(token);
       const token = randomBytes(32).toString("hex");
-      sessions.set(token, now + hour);
+      sessions.set(token, { expires: now + hour, email: ownerEmail });
       return json(
         response,
         200,

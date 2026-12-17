@@ -261,7 +261,10 @@ function AdminWorkspace({
           {section === "Activities" ? (
             <ActivityEditor records={records} onRecords={onRecords} onSessionExpired={onSignOut} />
           ) : section === "Dashboard" ? (
-            <AdminOverview activityCount={records.length} />
+            <>
+              <AdminDonationRecords section="All Donors" recent onSessionExpired={onSignOut} />
+              <AdminOverview activityCount={records.length} />
+            </>
           ) : Object.hasOwn(donationViews, section) ? (
             <AdminDonationRecords
               key={section}

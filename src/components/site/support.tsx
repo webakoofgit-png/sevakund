@@ -1,6 +1,6 @@
 import { Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState, type FormEvent, type HTMLInputTypeAttribute } from "react";
-import { bankDetails, registrationDetails, trustOffice } from "@/lib/sevakund-content";
+import { bankDetails, trustOffice } from "@/lib/sevakund-content";
 import { Banner, Reveal } from "./editorial";
 import { cmsSections } from "@/lib/site-cms";
 import { contentFields, usePublishedContent, useTrustContact } from "@/hooks/use-published-content";
@@ -9,17 +9,29 @@ const mapSource =
   "https://www.google.com/maps?q=Office%20No.%20301%2C%20Swami%20Kripa%20Building%2C%20NDA%20Road%2C%20Warje%2C%20Pune%2C%20Maharashtra%20411058&output=embed";
 const contactEmail = `mailto:${trustOffice.email}`;
 
-export function DonatePage({
-  membershipCheckoutUrl,
-}: {
-  membershipCheckoutUrl: string | undefined;
-}) {
-  const [copyStatus, setCopyStatus] = useState("");
+import { DonorPortal } from "./donor-portal";
+
+export function DonatePage() {
   const intro = contentFields(
     usePublishedContent("Donation Information"),
     "intro",
     cmsSections["Donation Information"][0].fields,
   );
+  return (
+    <>
+      <section className="donation-section">
+        <div className="section__inner membership-checkout">
+          <Banner title={intro.title} description={intro.description} />
+          <DonorPortal bankTransfer={<BankTransfer />} />
+        </div>
+      </section>
+      <OfficeMap />
+    </>
+  );
+}
+
+function BankTransfer() {
+  const [copyStatus, setCopyStatus] = useState("");
   async function copy(label: string, value: string) {
     try {
       await navigator.clipboard.writeText(value);
@@ -29,84 +41,41 @@ export function DonatePage({
     }
   }
   return (
-    <>
-      <Banner title={intro.title} description={intro.description} />
-      <section className="donation-section">
-        <div className="section__inner membership-checkout">
-          <Reveal>
-            <h2>₹99 Monthly Membership</h2>
-            <p className="donation-section__intro">
-              Support Sevakund with a recurring donation of ₹99 per month.
-            </p>
-            {membershipCheckoutUrl ? (
-              <a className="site-button button-brand" href={membershipCheckoutUrl}>
-                Continue to monthly checkout
-              </a>
-            ) : (
-              <p>Online membership checkout is currently unavailable.</p>
-            )}
-          </Reveal>
-        </div>
-        <div className="donation-layout">
-          <Reveal>
-            <h2>Official Bank Details</h2>
-            <dl className="bank-list">
-              {bankDetails.map(({ label, value }) => (
-                <div className="bank-list__row" key={label}>
-                  <dt className="bank-list__label">{label}</dt>
-                  <dd className="bank-list__value">{value}</dd>
-                  <dd>
-                    <button
-                      type="button"
-                      className="site-button bank-list__copy"
-                      aria-label={`Copy ${label.toLowerCase()}`}
-                      onClick={() => void copy(label, value)}
-                    >
-                      <Copy size={14} />
-                      Copy
-                    </button>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p role="status" className="copy-status">
-              {copyStatus}
-            </p>
-          </Reveal>
-          <Reveal>
-            <h2>Registration and Tax Details</h2>
-            <dl className="registration-list">
-              {registrationDetails.map(({ label, value, note }) => (
-                <div className="registration-list__item" key={label}>
-                  <dt>
-                    <strong>{label}</strong>
-                  </dt>
-                  <dd>
-                    <span>{value}</span>
-                    <p>{note}</p>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
-        <div className="section__inner donor-form-wrap">
-          <Reveal>
-            <h2>Donor Details</h2>
-            <p className="donation-section__intro">
-              For a donation receipt, email your bank transfer reference to{" "}
-              <a href={contactEmail}>{trustOffice.email}</a> and ask the trust team which donor
-              details they need.
-            </p>
-            <SupportForm donor />
-          </Reveal>
-        </div>
-      </section>
-      <OfficeMap />
-    </>
+    <details className="bank-choice">
+      <summary>Direct Bank Transfer</summary>
+      <h2>Official Bank Details</h2>
+      <dl className="bank-list">
+        {bankDetails.map(({ label, value }) => (
+          <div className="bank-list__row" key={label}>
+            <dt className="bank-list__label">{label}</dt>
+            <dd className="bank-list__value">{value}</dd>
+            <dd>
+              <button
+                type="button"
+                className="site-button bank-list__copy"
+                aria-label={`Copy ${label.toLowerCase()}`}
+                onClick={() => void copy(label, value)}
+              >
+                <Copy size={14} />
+                Copy
+              </button>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p role="status" className="copy-status">
+        {copyStatus}
+      </p>
+      <h2>Donor Details</h2>
+      <p className="donation-section__intro">
+        For a donation receipt, email your bank transfer reference to{" "}
+        <a href={contactEmail}>{trustOffice.email}</a> and ask the trust team which donor details
+        they need.
+      </p>
+      <SupportForm donor />
+    </details>
   );
 }
-
 export function ContactPage() {
   const office = useTrustContact();
   return (

@@ -63,7 +63,7 @@ export function AdminOverview({ activityCount }: { activityCount: number }) {
       <section className="admin-panel admin-overview-activities">
         <h2>Website content</h2>
         <p>
-          <strong>{activityCount}</strong> activities in MySQL
+          <strong>{activityCount}</strong> activities
         </p>
         <Link to="/admin" search={{ section: "Activities" }}>
           Manage activities <ArrowUpRight size={15} aria-hidden="true" />
